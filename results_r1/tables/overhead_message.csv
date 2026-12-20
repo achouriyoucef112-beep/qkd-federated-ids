@@ -1,0 +1,4 @@
+protection,message_bytes,expansion_bytes,seal_ms,open_ms,encryption_only_ms,tag_only_ms,machine
+SHA-256 keystream + HMAC-SHA256 (paper),4575409,32,68.26705500043317,68.57463399956032,65.6002770001578,3.020728999217681,"Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"
+AES-256-GCM (standard),4575409,16,1.0107199996127747,0.9814820004976355,,,"Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"
+ChaCha20-Poly1305 (standard),4575409,16,1.3478829996529385,1.354754000203684,,,"Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"

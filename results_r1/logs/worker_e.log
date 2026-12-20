@@ -1,0 +1,338 @@
+03:25:12 | INFO | Loaded dataset: 211043 rows x 44 columns
+03:25:12 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+03:25:12 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+03:25:12 | INFO | Task: binary | classes: 2
+03:25:13 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+03:25:13 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+03:25:14 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+03:25:14 | INFO | Feature matrix after encoding: 265 features
+03:25:14 | INFO | Train: 67478 | Validation: 7447 | Test: 18595 samples
+03:25:14 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16277, 'test_rows': 18595}
+03:25:14 | INFO | [VAE balancing] class counts before: [17218, 50260] -> target 50260 (sampling=posterior, T=0.2)
+03:25:17 | INFO |   [VAE] epoch 1/20 loss=22.5312
+03:25:35 | INFO |   [VAE] epoch 10/20 loss=8.2044
+03:25:56 | INFO |   [VAE] epoch 20/20 loss=7.8974
+03:25:57 | INFO |   generated 33042 synthetic samples for class 0
+03:25:57 | INFO | [VAE balancing] class counts after:  [50260, 50260]
+03:26:06 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.011377 total=0.07015
+03:27:41 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.000981 total=0.01738
+03:28:31 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.000913 total=0.01190
+03:28:33 | INFO |   [PLE] 38 continuous columns -> 635 dims
+03:28:35 | INFO | [Feature extraction] 265 -> 932 dims (fused [x, PLE(x), CNN-AE z])
+03:28:36 | INFO | [FL] fedavg | clients=5 sizes=[19974, 20191, 20081, 20196, 20078]
+03:29:02 | INFO | [round  1] loss=0.1580 | test: errors=220 acc=0.9882 far=0.0237 | val_f1=0.9898
+03:30:45 | INFO | [round  5] loss=0.0804 | test: errors=114 acc=0.9939 far=0.0130 | val_f1=0.9950
+03:32:54 | INFO | [round 10] loss=0.0568 | test: errors=95 acc=0.9949 far=0.0130 | val_f1=0.9956
+03:34:59 | INFO | [round 15] loss=0.0435 | test: errors=79 acc=0.9958 far=0.0105 | val_f1=0.9969
+03:37:02 | INFO | [round 20] loss=0.0350 | test: errors=74 acc=0.9960 far=0.0094 | val_f1=0.9973
+03:39:10 | INFO | [round 25] loss=0.0329 | test: errors=78 acc=0.9958 far=0.0092 | val_f1=0.9976
+03:39:11 | INFO | [FL] selected on validation: best round (24), head_blend=0.0 (val f1=0.99785)
+03:39:14 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9978507436678201, 'val_f1': 0.9978507436678201}
+DONE exact/proposed/2024 in 846 s
+03:39:18 | INFO | Loaded dataset: 211043 rows x 44 columns
+03:39:18 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+03:39:18 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+03:39:18 | INFO | Task: binary | classes: 2
+03:39:19 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+03:39:19 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+03:39:20 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+03:39:20 | INFO | Feature matrix after encoding: 261 features
+03:39:20 | INFO | Train: 67478 | Validation: 7439 | Test: 18612 samples
+03:39:20 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16255, 'test_rows': 18612}
+03:39:20 | INFO | [VAE balancing] class counts before: [17218, 50260] -> target 50260 (sampling=posterior, T=0.2)
+03:39:22 | INFO |   [VAE] epoch 1/20 loss=22.2786
+03:39:39 | INFO |   [VAE] epoch 10/20 loss=8.2837
+03:40:01 | INFO |   [VAE] epoch 20/20 loss=7.9533
+03:40:01 | INFO |   generated 33042 synthetic samples for class 0
+03:40:01 | INFO | [VAE balancing] class counts after:  [50260, 50260]
+03:40:11 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.011216 total=0.06600
+03:41:41 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.001485 total=0.01261
+03:42:32 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.001228 total=0.01036
+03:42:33 | INFO |   [PLE] 38 continuous columns -> 639 dims
+03:42:36 | INFO | [Feature extraction] 261 -> 932 dims (fused [x, PLE(x), CNN-AE z])
+03:42:36 | INFO | [FL] fedavg | clients=5 sizes=[19973, 20021, 20132, 20179, 20215]
+03:43:01 | INFO | [round  1] loss=0.1559 | test: errors=193 acc=0.9896 far=0.0170 | val_f1=0.9892
+03:44:40 | INFO | [round  5] loss=0.0826 | test: errors=86 acc=0.9954 far=0.0107 | val_f1=0.9948
+03:47:09 | INFO | [round 10] loss=0.0582 | test: errors=80 acc=0.9957 far=0.0109 | val_f1=0.9950
+03:49:14 | INFO | [round 15] loss=0.0431 | test: errors=67 acc=0.9964 far=0.0088 | val_f1=0.9969
+03:51:17 | INFO | [round 20] loss=0.0354 | test: errors=59 acc=0.9968 far=0.0065 | val_f1=0.9973
+03:53:20 | INFO | [round 25] loss=0.0328 | test: errors=52 acc=0.9972 far=0.0063 | val_f1=0.9972
+03:53:22 | INFO | [FL] selected on validation: best round (20), head_blend=0.5 (val f1=0.99731)
+03:53:24 | INFO | [FL] local kNN memory: {'lam': 0.4, 'k': 4, 'tau': 3.0, 'val_f1_without': 0.9973100733902792, 'val_f1': 0.9975794847607834}
+DONE exact/proposed/31337 in 856 s
+03:53:34 | INFO | Loaded dataset: 211043 rows x 44 columns
+03:53:35 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+03:53:35 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+03:53:35 | INFO | Task: binary | classes: 2
+03:53:35 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+03:53:35 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+03:53:35 | INFO |   client 0: 13497 flows, classes [3444, 10053]
+03:53:35 | INFO |   client 1: 13496 flows, classes [3444, 10052]
+03:53:35 | INFO |   client 2: 13494 flows, classes [3444, 10050]
+03:53:35 | INFO |   client 3: 13495 flows, classes [3443, 10052]
+03:53:35 | INFO |   client 4: 13496 flows, classes [3443, 10053]
+03:53:36 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+03:53:36 | INFO | Feature matrix after encoding: 173 features
+03:53:37 | INFO | Train: 67478 | Validation: 7427 | Test: 18586 samples
+03:53:37 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16255, 'test_rows': 18586}
+03:54:02 | INFO | [Fed. CVAE] 20 rounds, loss 40.812 -> 9.302
+03:54:03 | INFO | [Fed. balancing] class counts [17218, 50260] -> [50260, 50260]
+03:55:36 | INFO | [Fed. CNN-AE] 15 rounds, recon mse 0.07252 -> 0.00074
+03:55:37 | INFO | [Fed. PLE] 36 continuous columns -> 587 dims
+03:55:38 | INFO | [Fed. feature extraction] 173 -> 792 dims
+03:55:39 | INFO | [FL] fedavg | clients=5 sizes=[20106, 20105, 20103, 20103, 20103]
+03:56:04 | INFO | [round  1] loss=0.1540 | test: errors=169 acc=0.9909 far=0.0234 | val_f1=0.9904
+03:57:41 | INFO | [round  5] loss=0.0844 | test: errors=101 acc=0.9946 far=0.0116 | val_f1=0.9946
+03:59:39 | INFO | [round 10] loss=0.0673 | test: errors=90 acc=0.9952 far=0.0120 | val_f1=0.9953
+04:01:44 | INFO | [round 15] loss=0.0540 | test: errors=70 acc=0.9962 far=0.0086 | val_f1=0.9961
+04:03:50 | INFO | [round 20] loss=0.0465 | test: errors=62 acc=0.9967 far=0.0070 | val_f1=0.9969
+04:05:56 | INFO | [round 25] loss=0.0438 | test: errors=61 acc=0.9967 far=0.0070 | val_f1=0.9976
+04:05:57 | INFO | [FL] selected on validation: best round (25), head_blend=0.25 (val f1=0.99758)
+04:06:00 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9975755657800379, 'val_f1': 0.9975755657800379}
+DONE exact/e2e_iid/31337 in 749 s
+04:06:07 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_12a420a2fa85.pkl
+04:06:07 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+04:06:07 | INFO | [round  1] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  2] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  4] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  5] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  6] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  7] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  8] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  9] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 10] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 11] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 13] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 14] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 15] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 17] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 18] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 19] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 20] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 25] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [FL] no round was aggregated -> untrained initial model, deployable=False
+DONE strict/qkd_eve_all_links/2024 in 0 s
+04:06:07 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_12a420a2fa85.pkl
+04:06:07 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+04:06:07 | INFO | [round  1] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  2] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  4] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  5] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  6] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  7] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  8] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round  9] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 10] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 11] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 13] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 14] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 15] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 17] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 18] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 19] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 20] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [round 25] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:06:07 | INFO | [FL] no round was aggregated -> untrained initial model, deployable=False
+DONE strict/qkd_eve_20pct_pulses/2024 in 0 s
+04:06:07 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_12a420a2fa85.pkl
+04:06:07 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+04:06:14 | INFO | [round  1] loss=0.3020 | test: errors=75 acc=0.9740 far=0.1020 | val_f1=0.9746
+04:06:37 | INFO | [round  5] loss=0.1561 | test: errors=53 acc=0.9816 far=0.0625 | val_f1=0.9861
+04:07:05 | INFO | [round 10] loss=0.1221 | test: errors=49 acc=0.9830 far=0.0641 | val_f1=0.9852
+04:07:34 | INFO | [round 15] loss=0.1043 | test: errors=43 acc=0.9851 far=0.0477 | val_f1=0.9861
+04:08:03 | INFO | [round 20] loss=0.0869 | test: errors=44 acc=0.9847 far=0.0625 | val_f1=0.9851
+04:08:33 | INFO | [round 25] loss=0.0830 | test: errors=40 acc=0.9861 far=0.0543 | val_f1=0.9878
+04:08:33 | INFO | [FL] selected on validation: best round (13), head_blend=0.5 (val f1=0.98783)
+04:08:33 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9878344129257819, 'val_f1': 0.9878344129257819}
+DONE strict/qkd_eve_5pct_pulses/2024 in 147 s
+04:08:34 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_12a420a2fa85.pkl
+04:08:34 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+04:08:40 | INFO | [round  1] loss=0.3020 | test: errors=75 acc=0.9740 far=0.1020 | val_f1=0.9746
+04:09:03 | INFO | [round  5] loss=0.1561 | test: errors=53 acc=0.9816 far=0.0625 | val_f1=0.9861
+04:09:26 | INFO | [round 10] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:09:32 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:09:50 | INFO | [round 15] loss=0.1109 | test: errors=46 acc=0.9840 far=0.0493 | val_f1=0.9887
+04:09:50 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:10:13 | INFO | [round 20] loss=0.0914 | test: errors=41 acc=0.9858 far=0.0526 | val_f1=0.9861
+04:10:13 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:10:19 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:10:25 | INFO | [round 25] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:10:25 | INFO | [FL] selected on validation: best round (17), head_blend=0.0 (val f1=0.98873)
+04:10:26 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9887290824855136, 'val_f1': 0.9887290824855136}
+DONE strict/qkd_lost_rounds_30/2024 in 112 s
+04:10:26 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_12a420a2fa85.pkl
+04:10:26 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+04:10:32 | INFO | [round  1] loss=0.3020 | test: errors=81 acc=0.9719 far=0.1102 | val_f1=0.9755
+04:10:55 | INFO | [round  5] loss=0.1807 | test: errors=57 acc=0.9802 far=0.0740 | val_f1=0.9826
+04:11:25 | INFO | [round 10] loss=0.1414 | test: errors=55 acc=0.9809 far=0.0592 | val_f1=0.9843
+04:11:53 | INFO | [round 15] loss=0.1270 | test: errors=50 acc=0.9826 far=0.0658 | val_f1=0.9825
+04:12:20 | INFO | [round 20] loss=0.1082 | test: errors=57 acc=0.9802 far=0.0757 | val_f1=0.9825
+04:12:49 | INFO | [round 25] loss=0.1055 | test: errors=49 acc=0.9830 far=0.0526 | val_f1=0.9852
+04:12:49 | INFO | [FL] selected on validation: best round (25), head_blend=0.0 (val f1=0.98519)
+04:12:50 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.985193288098038, 'val_f1': 0.985193288098038}
+DONE strict/poisoned_client_fedavg/2024 in 144 s
+04:12:51 | INFO | Loaded dataset: 211043 rows x 44 columns
+04:12:51 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+04:12:51 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+04:12:51 | INFO | Task: binary | classes: 2
+04:12:52 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+04:12:52 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+04:12:52 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+04:12:52 | INFO | Feature matrix after encoding: 262 features
+04:12:52 | INFO | Train: 10436 | Validation: 1155 | Test: 2887 samples
+04:12:52 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2887}
+04:12:52 | INFO | [VAE balancing] class counts before: [2253, 8183] -> target 8183 (sampling=posterior, T=0.2)
+04:12:52 | INFO |   [VAE] epoch 1/20 loss=66.9462
+04:12:55 | INFO |   [VAE] epoch 10/20 loss=14.2796
+04:12:58 | INFO |   [VAE] epoch 20/20 loss=13.6420
+04:12:58 | INFO |   generated 5930 synthetic samples for class 0
+04:12:58 | INFO | [VAE balancing] class counts after:  [8183, 8183]
+04:13:00 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.044892 total=0.12509
+04:13:13 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.002095 total=0.03010
+04:13:21 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.001914 total=0.02773
+04:13:21 | INFO |   [PLE] 38 continuous columns -> 574 dims
+04:13:22 | INFO | [Feature extraction] 262 -> 868 dims (fused [x, PLE(x), CNN-AE z])
+04:13:22 | INFO | [FL] fedprox | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:13:27 | INFO | [round  1] loss=0.3988 | test: errors=104 acc=0.9640 far=0.1370 | val_f1=0.9531
+04:13:49 | INFO | [round  5] loss=0.1825 | test: errors=62 acc=0.9785 far=0.0750 | val_f1=0.9616
+04:14:27 | INFO | [round 10] loss=0.1438 | test: errors=69 acc=0.9761 far=0.0946 | val_f1=0.9631
+04:15:05 | INFO | [round 15] loss=0.1154 | test: errors=56 acc=0.9806 far=0.0669 | val_f1=0.9677
+04:15:33 | INFO | [round 20] loss=0.0962 | test: errors=53 acc=0.9816 far=0.0653 | val_f1=0.9685
+04:15:59 | INFO | [round 25] loss=0.0874 | test: errors=53 acc=0.9816 far=0.0620 | val_f1=0.9703
+04:15:59 | INFO | [FL] selected on validation: SWA of last 5 rounds, head_blend=0.5 (val f1=0.97119)
+04:16:00 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9711863305242923, 'val_f1': 0.9711863305242923}
+DONE strict/fedprox/31337 in 190 s
+04:16:01 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:16:01 | INFO | [FL] krum | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:16:04 | INFO | [round  1] loss=0.2996 | test: errors=163 acc=0.9435 far=0.2414 | val_f1=0.9328
+04:16:20 | INFO | [round  5] loss=0.1606 | test: errors=73 acc=0.9747 far=0.0832 | val_f1=0.9599
+04:16:43 | INFO | [round 10] loss=0.1328 | test: errors=78 acc=0.9730 far=0.1077 | val_f1=0.9615
+04:17:04 | INFO | [round 15] loss=0.1099 | test: errors=64 acc=0.9778 far=0.0750 | val_f1=0.9659
+04:17:26 | INFO | [round 20] loss=0.0971 | test: errors=61 acc=0.9789 far=0.0799 | val_f1=0.9702
+04:17:48 | INFO | [round 25] loss=0.0908 | test: errors=56 acc=0.9806 far=0.0604 | val_f1=0.9687
+04:17:48 | INFO | [FL] selected on validation: SWA of last 5 rounds, head_blend=0.0 (val f1=0.97128)
+04:17:48 | INFO | [FL] local kNN memory: {'lam': 0.1, 'k': 8, 'tau': 3.0, 'val_f1_without': 0.9712762666285906, 'val_f1': 0.9712762666285906}
+DONE strict/krum/31337 in 109 s
+04:17:49 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:17:49 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:17:49 | INFO | [round  1] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  2] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  4] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  5] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  6] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  7] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  8] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  9] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 10] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 11] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 13] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 14] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 15] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 17] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 18] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 19] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 20] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 25] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [FL] no round was aggregated -> untrained initial model, deployable=False
+DONE strict/qkd_eve_all_links/31337 in 0 s
+04:17:49 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:17:49 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:17:49 | INFO | [round  1] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  2] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  4] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  5] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  6] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  7] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  8] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round  9] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 10] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 11] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 13] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 14] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 15] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 17] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 18] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 19] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 20] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [round 25] 0 valid update(s) -> global model unchanged (['qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance', 'qber_above_tolerance'])
+04:17:49 | INFO | [FL] no round was aggregated -> untrained initial model, deployable=False
+DONE strict/qkd_eve_20pct_pulses/31337 in 0 s
+04:17:50 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:17:50 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:17:55 | INFO | [round  1] loss=0.2996 | test: errors=105 acc=0.9636 far=0.1419 | val_f1=0.9522
+04:18:19 | INFO | [round  5] loss=0.1595 | test: errors=73 acc=0.9747 far=0.0914 | val_f1=0.9614
+04:18:47 | INFO | [round 10] loss=0.1274 | test: errors=65 acc=0.9775 far=0.0816 | val_f1=0.9641
+04:19:14 | INFO | [round 15] loss=0.1023 | test: errors=57 acc=0.9803 far=0.0636 | val_f1=0.9685
+04:19:43 | INFO | [round 20] loss=0.0880 | test: errors=55 acc=0.9809 far=0.0653 | val_f1=0.9676
+04:20:11 | INFO | [round 25] loss=0.0824 | test: errors=54 acc=0.9813 far=0.0587 | val_f1=0.9703
+04:20:11 | INFO | [FL] selected on validation: best round (21), head_blend=0.0 (val f1=0.97302)
+04:20:12 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9730170989541305, 'val_f1': 0.9730170989541305}
+DONE strict/qkd_eve_5pct_pulses/31337 in 143 s
+04:20:12 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:20:12 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:20:16 | INFO | [round  1] loss=0.3068 | test: errors=121 acc=0.9581 far=0.1697 | val_f1=0.9492
+04:20:25 | INFO | [round  5] loss=0.1459 | test: errors=82 acc=0.9716 far=0.1142 | val_f1=0.9595
+04:20:41 | INFO | [round 10] loss=0.1270 | test: errors=64 acc=0.9778 far=0.0750 | val_f1=0.9632
+04:20:56 | INFO | [round 15] loss=0.0993 | test: errors=59 acc=0.9796 far=0.0653 | val_f1=0.9694
+04:21:15 | INFO | [round 20] loss=0.0896 | test: errors=60 acc=0.9792 far=0.0636 | val_f1=0.9703
+04:21:21 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['key_outage', 'key_outage', 'key_outage', 'key_outage', 'key_outage'])
+04:21:24 | INFO | [round 25] loss=0.0824 | test: errors=59 acc=0.9796 far=0.0636 | val_f1=0.9667
+04:21:25 | INFO | [FL] selected on validation: best round (17), head_blend=0.5 (val f1=0.97217)
+04:21:25 | INFO | [FL] local kNN memory: {'lam': 0.1, 'k': 32, 'tau': 1.0, 'val_f1_without': 0.9721681617529472, 'val_f1': 0.9730170989541305}
+DONE strict/qkd_key_outage_50/31337 in 74 s
+04:21:26 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:21:26 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:21:32 | INFO | [round  1] loss=0.2996 | test: errors=105 acc=0.9636 far=0.1419 | val_f1=0.9522
+04:21:32 | INFO | [round  2] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:21:50 | INFO | [round  5] loss=0.1704 | test: errors=74 acc=0.9744 far=0.0897 | val_f1=0.9597
+04:22:20 | INFO | [round 10] loss=0.1275 | test: errors=63 acc=0.9782 far=0.0799 | val_f1=0.9641
+04:22:50 | INFO | [round 15] loss=0.1013 | test: errors=55 acc=0.9809 far=0.0522 | val_f1=0.9654
+04:22:50 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:22:56 | INFO | [round 18] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:23:07 | INFO | [round 20] loss=0.0866 | test: errors=54 acc=0.9813 far=0.0636 | val_f1=0.9676
+04:23:13 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:23:18 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+04:23:24 | INFO | [round 25] loss=0.0865 | test: errors=56 acc=0.9806 far=0.0636 | val_f1=0.9694
+04:23:24 | INFO | [FL] selected on validation: best round (19), head_blend=0.5 (val f1=0.97123)
+04:23:25 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9712315671856404, 'val_f1': 0.9712315671856404}
+DONE strict/qkd_lost_rounds_30/31337 in 120 s
+04:23:25 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_8595daf4030a.pkl
+04:23:25 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+04:23:31 | INFO | [round  1] loss=0.2996 | test: errors=118 acc=0.9591 far=0.1223 | val_f1=0.9571
+04:23:54 | INFO | [round  5] loss=0.1731 | test: errors=91 acc=0.9685 far=0.0995 | val_f1=0.9529
+04:24:24 | INFO | [round 10] loss=0.1456 | test: errors=87 acc=0.9699 far=0.1289 | val_f1=0.9610
+04:24:54 | INFO | [round 15] loss=0.1202 | test: errors=71 acc=0.9754 far=0.0685 | val_f1=0.9652
+04:25:24 | INFO | [round 20] loss=0.1079 | test: errors=57 acc=0.9803 far=0.0636 | val_f1=0.9660
+04:25:51 | INFO | [round 25] loss=0.0993 | test: errors=53 acc=0.9816 far=0.0587 | val_f1=0.9686
+04:25:51 | INFO | [FL] selected on validation: best round (24), head_blend=0.5 (val f1=0.96944)
+04:25:51 | INFO | [FL] local kNN memory: {'lam': 0.1, 'k': 16, 'tau': 1.0, 'val_f1_without': 0.9694400475257645, 'val_f1': 0.9703365623447591}
+DONE strict/poisoned_client_fedavg/31337 in 147 s
+QUEUE3_END

@@ -1,0 +1,35 @@
+02:58:00 | INFO | Loaded config from config.yaml
+02:58:00 | INFO | Device: cpu
+02:58:00 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:58:01 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:58:01 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:58:01 | INFO | Task: binary | classes: 2
+02:58:01 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:58:01 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+02:58:02 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:58:02 | INFO | Feature matrix after encoding: 263 features
+02:58:03 | INFO | Train: 67478 | Validation: 7445 | Test: 18610 samples
+02:58:03 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16225, 'test_rows': 18610}
+02:58:03 | INFO | [VAE balancing] class counts before: [17218, 50260] -> target 50260 (sampling=posterior, T=0.2)
+02:58:06 | INFO |   [VAE] epoch 1/20 loss=22.1490
+02:58:24 | INFO |   [VAE] epoch 10/20 loss=8.2812
+02:58:45 | INFO |   [VAE] epoch 20/20 loss=8.0253
+02:58:46 | INFO |   generated 33042 synthetic samples for class 0
+02:58:46 | INFO | [VAE balancing] class counts after:  [50260, 50260]
+02:58:56 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.009502 total=0.06978
+03:00:26 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.001640 total=0.01776
+03:01:14 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.001623 total=0.01443
+03:01:16 | INFO |   [PLE] 38 continuous columns -> 637 dims
+03:01:19 | INFO | [Feature extraction] 263 -> 932 dims (fused [x, PLE(x), CNN-AE z])
+03:01:20 | INFO | [FL] fedavg | clients=5 sizes=[20061, 20230, 20143, 20095, 19991]
+03:01:48 | INFO | [round  1] loss=0.1760 | test: errors=289 acc=0.9845 far=0.0237 | val_f1=0.9843
+03:03:41 | INFO | [round  5] loss=0.0807 | test: errors=96 acc=0.9948 far=0.0122 | val_f1=0.9952
+03:06:01 | INFO | [round 10] loss=0.0585 | test: errors=84 acc=0.9955 far=0.0117 | val_f1=0.9956
+03:08:19 | INFO | [round 15] loss=0.0433 | test: errors=72 acc=0.9961 far=0.0094 | val_f1=0.9964
+03:10:36 | INFO | [round 20] loss=0.0348 | test: errors=62 acc=0.9967 far=0.0071 | val_f1=0.9972
+03:12:56 | INFO | [round 25] loss=0.0308 | test: errors=61 acc=0.9967 far=0.0067 | val_f1=0.9969
+03:12:57 | INFO | [FL] selected on validation: best round (20), head_blend=0.5 (val f1=0.99718)
+03:13:00 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9971790726377013, 'val_f1': 0.9971790726377013}
+03:13:05 | INFO | Status: {'state': 'trained', 'deployable': True, 'returned_model': 'selected on validation', 'rounds': 25, 'rounds_aggregated': 25, 'client_rounds': 125, 'updates_accepted': 125, 'outcomes': {'accepted': 125}}
+03:13:05 | INFO | Test metrics: accuracy=0.9967, precision=0.9967, recall=0.9967, f1=0.9967, far=0.0071, auc=0.9998, macro_f1=0.9956, balanced_accuracy=0.9954, mcc=0.9913, errors=62.0000, n=18610.0000, attack_precision=0.9975, attack_recall=0.9980, attack_f1=0.9978, tn=4735.0000, fp=34.0000, fn=28.0000, tp=13813.0000, pr_auc=0.9999
+03:13:05 | INFO | Done. Artifacts written to: results_r1/main

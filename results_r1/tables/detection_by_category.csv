@@ -1,0 +1,361 @@
+protocol,category,method,n,correct,correct_pct
+session,backdoor,Random Forest,47,47,100.0
+session,ddos,Random Forest,1330,1304,98.04511278195488
+session,dos,Random Forest,544,509,93.56617647058823
+session,injection,Random Forest,4270,4260,99.76580796252928
+session,mitm,Random Forest,560,538,96.07142857142857
+session,normal,Random Forest,3082,2785,90.36340038935757
+session,password,Random Forest,307,301,98.0456026058632
+session,ransomware,Random Forest,251,249,99.20318725099601
+session,scanning,Random Forest,58,53,91.37931034482759
+session,xss,Random Forest,3998,3985,99.67483741870936
+session,backdoor,HistGB,47,47,100.0
+session,ddos,HistGB,1330,1306,98.19548872180451
+session,dos,HistGB,544,508,93.38235294117646
+session,injection,HistGB,4270,4259,99.7423887587822
+session,mitm,HistGB,560,532,95.0
+session,normal,HistGB,3082,2774,90.0064892926671
+session,password,HistGB,307,301,98.0456026058632
+session,ransomware,HistGB,251,249,99.20318725099601
+session,scanning,HistGB,58,52,89.65517241379311
+session,xss,HistGB,3998,3979,99.5247623811906
+session,backdoor,Logistic Regression,47,47,100.0
+session,ddos,Logistic Regression,1330,1291,97.06766917293233
+session,dos,Logistic Regression,544,510,93.75
+session,injection,Logistic Regression,4270,4261,99.78922716627635
+session,mitm,Logistic Regression,560,525,93.75
+session,normal,Logistic Regression,3082,2738,88.83841661258923
+session,password,Logistic Regression,307,296,96.41693811074919
+session,ransomware,Logistic Regression,251,249,99.20318725099601
+session,scanning,Logistic Regression,58,52,89.65517241379311
+session,xss,Logistic Regression,3998,3982,99.59979989994997
+session,backdoor,Gaussian NB,47,47,100.0
+session,ddos,Gaussian NB,1330,1243,93.45864661654136
+session,dos,Gaussian NB,544,403,74.08088235294117
+session,injection,Gaussian NB,4270,4260,99.76580796252928
+session,mitm,Gaussian NB,560,523,93.39285714285714
+session,normal,Gaussian NB,3082,2602,84.42569759896172
+session,password,Gaussian NB,307,288,93.81107491856677
+session,ransomware,Gaussian NB,251,251,100.0
+session,scanning,Gaussian NB,58,46,79.3103448275862
+session,xss,Gaussian NB,3998,3984,99.64982491245622
+session,backdoor,Proposed (federated classifier),47,47,100.0
+session,ddos,Proposed (federated classifier),1330,1294,97.29323308270676
+session,dos,Proposed (federated classifier),544,512,94.11764705882354
+session,injection,Proposed (federated classifier),4270,4264,99.85948477751757
+session,mitm,Proposed (federated classifier),560,525,93.75
+session,normal,Proposed (federated classifier),3082,2748,89.16288124594419
+session,password,Proposed (federated classifier),307,304,99.0228013029316
+session,ransomware,Proposed (federated classifier),251,249,99.20318725099601
+session,scanning,Proposed (federated classifier),58,57,98.27586206896552
+session,xss,Proposed (federated classifier),3998,3980,99.54977488744372
+session,backdoor,HistGB (tuned),47,47,100.0
+session,ddos,HistGB (tuned),1330,1310,98.49624060150376
+session,dos,HistGB (tuned),544,514,94.48529411764706
+session,injection,HistGB (tuned),4270,4260,99.76580796252928
+session,mitm,HistGB (tuned),560,541,96.60714285714286
+session,normal,HistGB (tuned),3082,2732,88.64373783257625
+session,password,HistGB (tuned),307,299,97.39413680781759
+session,ransomware,HistGB (tuned),251,249,99.20318725099601
+session,scanning,HistGB (tuned),58,53,91.37931034482759
+session,xss,HistGB (tuned),3998,3985,99.67483741870936
+session,backdoor,MLP,47,47,100.0
+session,ddos,MLP,1330,1296,97.44360902255639
+session,dos,MLP,544,505,92.83088235294117
+session,injection,MLP,4270,4259,99.7423887587822
+session,mitm,MLP,560,527,94.10714285714286
+session,normal,MLP,3082,2658,86.24269954574952
+session,password,MLP,307,307,100.0
+session,ransomware,MLP,251,250,99.60159362549801
+session,scanning,MLP,58,55,94.82758620689656
+session,xss,MLP,3998,3966,99.19959979989996
+session,backdoor,Decision Tree,47,42,89.36170212765957
+session,ddos,Decision Tree,1330,1283,96.46616541353383
+session,dos,Decision Tree,544,487,89.5220588235294
+session,injection,Decision Tree,4270,4222,98.87587822014052
+session,mitm,Decision Tree,560,507,90.53571428571429
+session,normal,Decision Tree,3082,2753,89.32511356262168
+session,password,Decision Tree,307,291,94.78827361563518
+session,ransomware,Decision Tree,251,248,98.80478087649402
+session,scanning,Decision Tree,58,50,86.20689655172414
+session,xss,Decision Tree,3998,3931,98.32416208104053
+session,backdoor,Random Forest (tuned),47,47,100.0
+session,ddos,Random Forest (tuned),1330,1307,98.27067669172932
+session,dos,Random Forest (tuned),544,518,95.22058823529412
+session,injection,Random Forest (tuned),4270,4260,99.76580796252928
+session,mitm,Random Forest (tuned),560,534,95.35714285714286
+session,normal,Random Forest (tuned),3082,2739,88.87086307592472
+session,password,Random Forest (tuned),307,303,98.6970684039088
+session,ransomware,Random Forest (tuned),251,249,99.20318725099601
+session,scanning,Random Forest (tuned),58,57,98.27586206896552
+session,xss,Random Forest (tuned),3998,3985,99.67483741870936
+strict,backdoor,Random Forest,45,45,100.0
+strict,ddos,Random Forest,1328,1313,98.87048192771084
+strict,dos,Random Forest,545,532,97.61467889908256
+strict,injection,Random Forest,4270,4266,99.90632318501171
+strict,mitm,Random Forest,559,537,96.06440071556351
+strict,normal,Random Forest,3054,2876,94.17157825802227
+strict,password,Random Forest,310,310,100.0
+strict,ransomware,Random Forest,250,249,99.6
+strict,scanning,Random Forest,60,58,96.66666666666667
+strict,xss,Random Forest,4000,3993,99.825
+strict,backdoor,HistGB,45,45,100.0
+strict,ddos,HistGB,1328,1310,98.644578313253
+strict,dos,HistGB,545,534,97.98165137614679
+strict,injection,HistGB,4270,4263,99.8360655737705
+strict,mitm,HistGB,559,536,95.88550983899822
+strict,normal,HistGB,3054,2877,94.20432220039292
+strict,password,HistGB,310,306,98.70967741935483
+strict,ransomware,HistGB,250,249,99.6
+strict,scanning,HistGB,60,57,95.0
+strict,xss,HistGB,4000,3992,99.8
+strict,backdoor,Logistic Regression,45,45,100.0
+strict,ddos,Logistic Regression,1328,1310,98.644578313253
+strict,dos,Logistic Regression,545,528,96.88073394495413
+strict,injection,Logistic Regression,4270,4265,99.88290398126463
+strict,mitm,Logistic Regression,559,517,92.4865831842576
+strict,normal,Logistic Regression,3054,2839,92.9600523903078
+strict,password,Logistic Regression,310,307,99.03225806451613
+strict,ransomware,Logistic Regression,250,250,100.0
+strict,scanning,Logistic Regression,60,54,90.0
+strict,xss,Logistic Regression,4000,3997,99.925
+strict,backdoor,Gaussian NB,45,45,100.0
+strict,ddos,Gaussian NB,1328,1299,97.81626506024097
+strict,dos,Gaussian NB,545,468,85.87155963302752
+strict,injection,Gaussian NB,4270,4268,99.95316159250585
+strict,mitm,Gaussian NB,559,505,90.33989266547407
+strict,normal,Gaussian NB,3054,2515,82.35101506221349
+strict,password,Gaussian NB,310,297,95.80645161290323
+strict,ransomware,Gaussian NB,250,250,100.0
+strict,scanning,Gaussian NB,60,51,85.0
+strict,xss,Gaussian NB,4000,3995,99.875
+strict,backdoor,Proposed (federated classifier),45,45,100.0
+strict,ddos,Proposed (federated classifier),1328,1308,98.49397590361446
+strict,dos,Proposed (federated classifier),545,527,96.69724770642202
+strict,injection,Proposed (federated classifier),4270,4265,99.88290398126463
+strict,mitm,Proposed (federated classifier),559,524,93.73881932021467
+strict,normal,Proposed (federated classifier),3054,2881,94.33529796987557
+strict,password,Proposed (federated classifier),310,306,98.70967741935483
+strict,ransomware,Proposed (federated classifier),250,249,99.6
+strict,scanning,Proposed (federated classifier),60,59,98.33333333333333
+strict,xss,Proposed (federated classifier),4000,3990,99.75
+strict,backdoor,HistGB (tuned),45,45,100.0
+strict,ddos,HistGB (tuned),1328,1316,99.09638554216868
+strict,dos,HistGB (tuned),545,533,97.79816513761467
+strict,injection,HistGB (tuned),4270,4265,99.88290398126463
+strict,mitm,HistGB (tuned),559,546,97.67441860465117
+strict,normal,HistGB (tuned),3054,2905,95.12115258677144
+strict,password,HistGB (tuned),310,309,99.6774193548387
+strict,ransomware,HistGB (tuned),250,249,99.6
+strict,scanning,HistGB (tuned),60,56,93.33333333333333
+strict,xss,HistGB (tuned),4000,3990,99.75
+strict,backdoor,MLP,45,45,100.0
+strict,ddos,MLP,1328,1302,98.0421686746988
+strict,dos,MLP,545,532,97.61467889908256
+strict,injection,MLP,4270,4264,99.85948477751757
+strict,mitm,MLP,559,525,93.91771019677996
+strict,normal,MLP,3054,2876,94.17157825802227
+strict,password,MLP,310,308,99.35483870967742
+strict,ransomware,MLP,250,250,100.0
+strict,scanning,MLP,60,58,96.66666666666667
+strict,xss,MLP,4000,3991,99.775
+strict,backdoor,Decision Tree,45,44,97.77777777777777
+strict,ddos,Decision Tree,1328,1299,97.81626506024097
+strict,dos,Decision Tree,545,513,94.12844036697248
+strict,injection,Decision Tree,4270,4251,99.55503512880563
+strict,mitm,Decision Tree,559,510,91.23434704830053
+strict,normal,Decision Tree,3054,2854,93.45121152586772
+strict,password,Decision Tree,310,304,98.06451612903226
+strict,ransomware,Decision Tree,250,248,99.2
+strict,scanning,Decision Tree,60,56,93.33333333333333
+strict,xss,Decision Tree,4000,3970,99.25
+strict,backdoor,Random Forest (tuned),45,45,100.0
+strict,ddos,Random Forest (tuned),1328,1319,99.32228915662651
+strict,dos,Random Forest (tuned),545,532,97.61467889908256
+strict,injection,Random Forest (tuned),4270,4263,99.8360655737705
+strict,mitm,Random Forest (tuned),559,543,97.13774597495528
+strict,normal,Random Forest (tuned),3054,2886,94.49901768172889
+strict,password,Random Forest (tuned),310,310,100.0
+strict,ransomware,Random Forest (tuned),250,249,99.6
+strict,scanning,Random Forest (tuned),60,58,96.66666666666667
+strict,xss,Random Forest (tuned),4000,3996,99.9
+host,ddos,Random Forest,1331,1305,98.0465815176559
+host,dos,Random Forest,544,499,91.7279411764706
+host,injection,Random Forest,4270,4262,99.81264637002342
+host,mitm,Random Forest,560,524,93.57142857142857
+host,normal,Random Forest,3122,2786,89.23766816143498
+host,password,Random Forest,307,297,96.74267100977198
+host,scanning,Random Forest,58,53,91.37931034482759
+host,xss,Random Forest,3998,3904,97.6488244122061
+host,backdoor,Random Forest,47,30,63.829787234042556
+host,ransomware,Random Forest,251,248,98.80478087649402
+host,ddos,HistGB,1331,1306,98.12171299774606
+host,dos,HistGB,544,507,93.19852941176471
+host,injection,HistGB,4270,4262,99.81264637002342
+host,mitm,HistGB,560,508,90.71428571428571
+host,normal,HistGB,3122,2764,88.53299167200512
+host,password,HistGB,307,299,97.39413680781759
+host,scanning,HistGB,58,52,89.65517241379311
+host,xss,HistGB,3998,3914,97.89894947473736
+host,backdoor,HistGB,47,31,65.95744680851064
+host,ransomware,HistGB,251,248,98.80478087649402
+host,ddos,Logistic Regression,1331,1283,96.39368895567243
+host,dos,Logistic Regression,544,486,89.33823529411765
+host,injection,Logistic Regression,4270,4263,99.8360655737705
+host,mitm,Logistic Regression,560,500,89.28571428571429
+host,normal,Logistic Regression,3122,2673,85.6181934657271
+host,password,Logistic Regression,307,294,95.76547231270358
+host,scanning,Logistic Regression,58,52,89.65517241379311
+host,xss,Logistic Regression,3998,3920,98.04902451225612
+host,backdoor,Logistic Regression,47,33,70.2127659574468
+host,ransomware,Logistic Regression,251,250,99.60159362549801
+host,ddos,Gaussian NB,1331,1241,93.2381667918858
+host,dos,Gaussian NB,544,409,75.18382352941177
+host,injection,Gaussian NB,4270,4264,99.85948477751757
+host,mitm,Gaussian NB,560,449,80.17857142857143
+host,normal,Gaussian NB,3122,2608,83.53619474695708
+host,password,Gaussian NB,307,291,94.78827361563518
+host,scanning,Gaussian NB,58,47,81.03448275862068
+host,xss,Gaussian NB,3998,3989,99.77488744372187
+host,backdoor,Gaussian NB,47,38,80.85106382978724
+host,ransomware,Gaussian NB,251,251,100.0
+host,ddos,Proposed (federated classifier),1331,1270,95.41697971450037
+host,dos,Proposed (federated classifier),544,510,93.75
+host,injection,Proposed (federated classifier),4270,4260,99.76580796252928
+host,mitm,Proposed (federated classifier),560,499,89.10714285714286
+host,normal,Proposed (federated classifier),3122,2623,84.01665598975016
+host,password,Proposed (federated classifier),307,293,95.43973941368078
+host,scanning,Proposed (federated classifier),58,56,96.55172413793103
+host,xss,Proposed (federated classifier),3998,3952,98.84942471235618
+host,backdoor,Proposed (federated classifier),47,33,70.2127659574468
+host,ransomware,Proposed (federated classifier),251,250,99.60159362549801
+host,ddos,HistGB (tuned),1331,1306,98.12171299774606
+host,dos,HistGB (tuned),544,507,93.19852941176471
+host,injection,HistGB (tuned),4270,4261,99.78922716627635
+host,mitm,HistGB (tuned),560,510,91.07142857142857
+host,normal,HistGB (tuned),3122,2622,83.98462524023063
+host,password,HistGB (tuned),307,298,97.06840390879479
+host,scanning,HistGB (tuned),58,56,96.55172413793103
+host,xss,HistGB (tuned),3998,3930,98.29914957478739
+host,backdoor,HistGB (tuned),47,46,97.87234042553192
+host,ransomware,HistGB (tuned),251,250,99.60159362549801
+host,ddos,MLP,1331,1290,96.91960931630354
+host,dos,MLP,544,520,95.58823529411765
+host,injection,MLP,4270,4261,99.78922716627635
+host,mitm,MLP,560,484,86.42857142857143
+host,normal,MLP,3122,2631,84.27290198590647
+host,password,MLP,307,302,98.37133550488599
+host,scanning,MLP,58,55,94.82758620689656
+host,xss,MLP,3998,3921,98.07403701850926
+host,backdoor,MLP,47,45,95.74468085106383
+host,ransomware,MLP,251,250,99.60159362549801
+host,ddos,Decision Tree,1331,1264,94.96619083395943
+host,dos,Decision Tree,544,453,83.2720588235294
+host,injection,Decision Tree,4270,4217,98.75878220140515
+host,mitm,Decision Tree,560,498,88.92857142857143
+host,normal,Decision Tree,3122,2690,86.16271620755926
+host,password,Decision Tree,307,296,96.41693811074919
+host,scanning,Decision Tree,58,53,91.37931034482759
+host,xss,Decision Tree,3998,3843,96.12306153076538
+host,backdoor,Decision Tree,47,27,57.4468085106383
+host,ransomware,Decision Tree,251,248,98.80478087649402
+host,ddos,Random Forest (tuned),1331,1314,98.72276483846731
+host,dos,Random Forest (tuned),544,522,95.95588235294117
+host,injection,Random Forest (tuned),4270,4261,99.78922716627635
+host,mitm,Random Forest (tuned),560,529,94.46428571428571
+host,normal,Random Forest (tuned),3122,2736,87.63613068545804
+host,password,Random Forest (tuned),307,304,99.0228013029316
+host,scanning,Random Forest (tuned),58,56,96.55172413793103
+host,xss,Random Forest (tuned),3998,3924,98.14907453726863
+host,backdoor,Random Forest (tuned),47,30,63.829787234042556
+host,ransomware,Random Forest (tuned),251,248,98.80478087649402
+exact,backdoor,Random Forest,1965,1961,99.79643765903307
+exact,ddos,Random Forest,11319,11311,99.92932237830198
+exact,dos,Random Forest,6444,6435,99.86033519553072
+exact,injection,Random Forest,19783,19771,99.93934185917202
+exact,mitm,Random Forest,1035,1013,97.8743961352657
+exact,normal,Random Forest,23841,23617,99.06044209554969
+exact,password,Random Forest,15240,15235,99.96719160104986
+exact,ransomware,Random Forest,255,252,98.82352941176471
+exact,scanning,Random Forest,4475,4474,99.97765363128492
+exact,xss,Random Forest,8637,8632,99.94210952877157
+exact,backdoor,HistGB,1965,1959,99.69465648854961
+exact,ddos,HistGB,11319,11309,99.91165297287746
+exact,dos,HistGB,6444,6428,99.75170701427685
+exact,injection,HistGB,19783,19761,99.88879340848203
+exact,mitm,HistGB,1035,1010,97.58454106280193
+exact,normal,HistGB,23841,23647,99.18627574346714
+exact,password,HistGB,15240,15233,99.95406824146981
+exact,ransomware,HistGB,255,252,98.82352941176471
+exact,scanning,HistGB,4475,4474,99.97765363128492
+exact,xss,HistGB,8637,8627,99.88421905754313
+exact,backdoor,Logistic Regression,1965,1957,99.59287531806616
+exact,ddos,Logistic Regression,11319,11289,99.73495891863239
+exact,dos,Logistic Regression,6444,6423,99.67411545623835
+exact,injection,Logistic Regression,19783,19752,99.84329980286104
+exact,mitm,Logistic Regression,1035,968,93.52657004830918
+exact,normal,Logistic Regression,23841,23560,98.82135816450652
+exact,password,Logistic Regression,15240,15221,99.8753280839895
+exact,ransomware,Logistic Regression,255,251,98.43137254901961
+exact,scanning,Logistic Regression,4475,4469,99.8659217877095
+exact,xss,Logistic Regression,8637,8631,99.93053143452588
+exact,backdoor,Gaussian NB,1965,1962,99.8473282442748
+exact,ddos,Gaussian NB,11319,11268,99.54943016167506
+exact,dos,Gaussian NB,6444,5628,87.33705772811918
+exact,injection,Gaussian NB,19783,19773,99.94945154931001
+exact,mitm,Gaussian NB,1035,750,72.46376811594203
+exact,normal,Gaussian NB,23841,22266,93.39373348433371
+exact,password,Gaussian NB,15240,15150,99.40944881889764
+exact,ransomware,Gaussian NB,255,240,94.11764705882354
+exact,scanning,Gaussian NB,4475,4453,99.50837988826815
+exact,xss,Gaussian NB,8637,8625,99.86106286905175
+exact,backdoor,Proposed (federated classifier),1965,1958,99.6437659033079
+exact,ddos,Proposed (federated classifier),11319,11307,99.89398356745295
+exact,dos,Proposed (federated classifier),6444,6425,99.70515207945375
+exact,injection,Proposed (federated classifier),19783,19754,99.85340949299903
+exact,mitm,Proposed (federated classifier),1035,993,95.94202898550725
+exact,normal,Proposed (federated classifier),23841,23670,99.28274820687052
+exact,password,Proposed (federated classifier),15240,15235,99.96719160104986
+exact,ransomware,Proposed (federated classifier),255,251,98.43137254901961
+exact,scanning,Proposed (federated classifier),4475,4471,99.91061452513966
+exact,xss,Proposed (federated classifier),8637,8628,99.89579715178881
+exact,backdoor,HistGB (tuned),1965,1961,99.79643765903307
+exact,ddos,HistGB (tuned),11319,11309,99.91165297287746
+exact,dos,HistGB (tuned),6444,6433,99.82929857231534
+exact,injection,HistGB (tuned),19783,19768,99.92417732396503
+exact,mitm,HistGB (tuned),1035,1012,97.77777777777777
+exact,normal,HistGB (tuned),23841,23681,99.32888721110692
+exact,password,HistGB (tuned),15240,15236,99.9737532808399
+exact,ransomware,HistGB (tuned),255,252,98.82352941176471
+exact,scanning,HistGB (tuned),4475,4473,99.95530726256983
+exact,xss,HistGB (tuned),8637,8634,99.96526571726294
+exact,backdoor,MLP,1965,1957,99.59287531806616
+exact,ddos,MLP,11319,11301,99.84097535117944
+exact,dos,MLP,6444,6424,99.68963376784606
+exact,injection,MLP,19783,19753,99.84835464793004
+exact,mitm,MLP,1035,982,94.8792270531401
+exact,normal,MLP,23841,23655,99.21983138291179
+exact,password,MLP,15240,15230,99.93438320209974
+exact,ransomware,MLP,255,251,98.43137254901961
+exact,scanning,MLP,4475,4472,99.93296089385476
+exact,xss,MLP,8637,8628,99.89579715178881
+exact,backdoor,Decision Tree,1965,1959,99.69465648854961
+exact,ddos,Decision Tree,11319,11299,99.82330594575492
+exact,dos,Decision Tree,6444,6402,99.34823091247672
+exact,injection,Decision Tree,19783,19753,99.84835464793004
+exact,mitm,Decision Tree,1035,993,95.94202898550725
+exact,normal,Decision Tree,23841,23601,98.99333081666038
+exact,password,Decision Tree,15240,15219,99.86220472440945
+exact,ransomware,Decision Tree,255,252,98.82352941176471
+exact,scanning,Decision Tree,4475,4469,99.8659217877095
+exact,xss,Decision Tree,8637,8599,99.5600324186639
+exact,backdoor,Random Forest (tuned),1965,1961,99.79643765903307
+exact,ddos,Random Forest (tuned),11319,11306,99.8851488647407
+exact,dos,Random Forest (tuned),6444,6438,99.90689013035382
+exact,injection,Random Forest (tuned),19783,19771,99.93934185917202
+exact,mitm,Random Forest (tuned),1035,1010,97.58454106280193
+exact,normal,Random Forest (tuned),23841,23641,99.16110901388365
+exact,password,Random Forest (tuned),15240,15237,99.98031496062993
+exact,ransomware,Random Forest (tuned),255,252,98.82352941176471
+exact,scanning,Random Forest (tuned),4475,4475,100.0
+exact,xss,Random Forest (tuned),8637,8635,99.97684381150863

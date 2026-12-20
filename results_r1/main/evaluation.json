@@ -1,0 +1,145 @@
+{
+  "metrics": {
+    "accuracy": 0.9966684578183772,
+    "precision": 0.9966673541400083,
+    "recall": 0.9966684578183772,
+    "f1": 0.9966677702575504,
+    "far": 0.007129377227930384,
+    "auc": 0.9998159685208985,
+    "macro_f1": 0.9956281782873316,
+    "balanced_accuracy": 0.9954238237767581,
+    "mcc": 0.9912567126298268,
+    "errors": 62,
+    "n": 18610,
+    "attack_precision": 0.997544594497003,
+    "attack_recall": 0.9979770247814465,
+    "attack_f1": 0.9977607627853221,
+    "tn": 4735,
+    "fp": 34,
+    "fn": 28,
+    "tp": 13813,
+    "pr_auc": 0.9999300869952658
+  },
+  "per_class": [
+    {
+      "class": "normal",
+      "precision": 0.9941213520890195,
+      "recall": 0.9928706227720696,
+      "f1": 0.9934955937893412,
+      "support": 4769
+    },
+    {
+      "class": "attack",
+      "precision": 0.997544594497003,
+      "recall": 0.9979770247814465,
+      "f1": 0.9977607627853221,
+      "support": 13841
+    }
+  ],
+  "fixed_far": [
+    {
+      "target_far": 0.001,
+      "test_roc_detection": 0.9812874792283794,
+      "test_roc_false_alarms": 4,
+      "validation_threshold_detection": 0.9794090022397226,
+      "far_obtained": 0.000838750262109457
+    },
+    {
+      "target_far": 0.005,
+      "test_roc_detection": 0.9963152951376346,
+      "test_roc_false_alarms": 23,
+      "validation_threshold_detection": 0.997037786287118,
+      "far_obtained": 0.00545187670371147
+    },
+    {
+      "target_far": 0.01,
+      "test_roc_detection": 0.9984105194711365,
+      "test_roc_false_alarms": 47,
+      "validation_threshold_detection": 0.9984827685860849,
+      "far_obtained": 0.01090375340742294
+    }
+  ],
+  "detection_by_category": [
+    {
+      "category": "backdoor",
+      "n": 393,
+      "correct": 392
+    },
+    {
+      "category": "ddos",
+      "n": 2272,
+      "correct": 2269
+    },
+    {
+      "category": "dos",
+      "n": 1289,
+      "correct": 1285
+    },
+    {
+      "category": "injection",
+      "n": 3956,
+      "correct": 3950
+    },
+    {
+      "category": "mitm",
+      "n": 207,
+      "correct": 200
+    },
+    {
+      "category": "normal",
+      "n": 4769,
+      "correct": 4735
+    },
+    {
+      "category": "password",
+      "n": 3048,
+      "correct": 3046
+    },
+    {
+      "category": "ransomware",
+      "n": 51,
+      "correct": 49
+    },
+    {
+      "category": "scanning",
+      "n": 895,
+      "correct": 894
+    },
+    {
+      "category": "xss",
+      "n": 1730,
+      "correct": 1728
+    }
+  ],
+  "status": {
+    "state": "trained",
+    "deployable": true,
+    "returned_model": "selected on validation",
+    "rounds": 25,
+    "rounds_aggregated": 25,
+    "client_rounds": 125,
+    "updates_accepted": 125,
+    "outcomes": {
+      "accepted": 125
+    }
+  },
+  "interval_95_cluster_bootstrap_host_pairs": {
+    "accuracy": [
+      0.995098730672624,
+      0.9977674019986292
+    ],
+    "macro_f1": [
+      0.9929464226303875,
+      0.9971402017112507
+    ],
+    "attack_recall": [
+      0.9966939680478709,
+      0.9987838283112977
+    ],
+    "far": [
+      0.0036420761310260183,
+      0.013271152128918377
+    ]
+  },
+  "host_pairs_in_test": 483
+}

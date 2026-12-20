@@ -1,0 +1,10 @@
+component,fitted_on,raw_flows_seen_by,labels_used,sent_to_server,rounds,bytes_per_client_per_round
+encoders,local flows only,the owning client,none,counts of the category values seen at least 5 times; number of flows,1,1045.0
+encoders,local flows only,the owning client,none,smallest and largest non-zero magnitude of every numeric column,1,224.0
+encoders,local flows only,the owning client,none,minimum and maximum of every encoded column,1,1184.0
+balancing,local flows only,the owning client,normal / attack,number of flows per class,1,16.0
+balancing,local flows only,the owning client,normal / attack,CVAE weights,20,626233.0
+feature extraction,local flows only,the owning client,normal / attack,CNN-AE weights and batch-norm buffers,15,329691.0
+feature extraction,local flows only,the owning client,none,minimum and maximum of every latent code,1,256.0
+feature extraction,local flows only,the owning client,normal / attack,"class histograms (4096 bins), minimum and maximum of every continuous column",1,1245488.0
+classifier,local flows only,the owning client,"normal / attack, attack category",classifier weights,25,

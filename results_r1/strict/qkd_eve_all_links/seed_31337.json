@@ -1,0 +1,766 @@
+{
+ "protocol": "strict",
+ "variant": "qkd_eve_all_links",
+ "group": "security",
+ "seed": 31337,
+ "extra": {},
+ "code_version": "4c1c7578d17b",
+ "option_names": [],
+ "config": {
+  "seed": 31337,
+  "device": "cpu",
+  "output_dir": "results_r1/main",
+  "use_balancing": true,
+  "use_feature_extraction": true,
+  "data": {
+   "csv_path": "data/raw/ToN_IoT.csv",
+   "label_column": "label",
+   "binary": true,
+   "normal_value": 0,
+   "test_size": 0.2,
+   "drop_columns": [
+    "ts",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port"
+   ],
+   "extra_label_columns": [
+    "type"
+   ],
+   "val_size": 0.1,
+   "max_categories": 32,
+   "log_transform": true,
+   "frequency_encoding": true,
+   "duplicate_policy": "drop",
+   "conflict_policy": "drop",
+   "timing_columns": [
+    "duration"
+   ],
+   "strict_duplicates": true,
+   "aux_label_column": "type",
+   "split_by": "record",
+   "split_fold": 0,
+   "host_columns": [
+    "src_ip",
+    "dst_ip"
+   ]
+  },
+  "vae": {
+   "latent_dim": 32,
+   "hidden_dims": [
+    256,
+    128
+   ],
+   "epochs": 20,
+   "batch_size": 256,
+   "lr": 0.001,
+   "beta": 1.0,
+   "sampling": "posterior",
+   "snap_categorical": true,
+   "temperature": 0.2,
+   "target_ratio": 1.0,
+   "method": "cvae"
+  },
+  "cnn": {
+   "latent_dim": 32,
+   "channels": [
+    16,
+    32
+   ],
+   "epochs": 15,
+   "batch_size": 256,
+   "lr": 0.001,
+   "supervised_weight": 0.5,
+   "fusion": true,
+   "ple_bins": 64,
+   "fit_on": "balanced"
+  },
+  "diffusion": {
+   "timesteps": 100,
+   "hidden": 256,
+   "time_emb_dim": 64,
+   "eval_timestep": 0,
+   "beta_end": 0.002,
+   "depth": 3,
+   "dropout": 0.1,
+   "clean_prob": 0.7,
+   "noise": "diffusion",
+   "aux_weight": 0.5,
+   "head_blends": [
+    0.0,
+    0.25,
+    0.5
+   ]
+  },
+  "federated": {
+   "num_clients": 5,
+   "rounds": 25,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "batch_size": 128,
+   "aggregation": "fedavg",
+   "lr_schedule": "cosine",
+   "weight_decay": 0.0001,
+   "label_smoothing": 0.0,
+   "local_memory": true,
+   "swa_last": 5,
+   "select_metric": "f1",
+   "partition": "iid",
+   "dirichlet_alpha": 0.5,
+   "stages": "central",
+   "min_category_count": 5,
+   "ple_histogram_bins": 4096,
+   "min_valid_updates": 1,
+   "client_dropout": 0.0,
+   "round_dropout": 0.0,
+   "poisoned_clients": 0
+  },
+  "qkd": {
+   "enabled": true,
+   "mode": "finite_key",
+   "cipher": "sha256-ctr",
+   "key_length": 256,
+   "qber_threshold": 0.11,
+   "eavesdropper": true,
+   "eve_fraction": 1.0,
+   "eve_links": -1,
+   "pulses": 400000,
+   "key_basis_prob": 0.5,
+   "distance_km": 20.0,
+   "attenuation_db_km": 0.2,
+   "detector_efficiency": 0.2,
+   "dark_count": 1e-06,
+   "misalignment": 0.01,
+   "pulse_rate_hz": 100000000.0,
+   "qber_tolerance": 0.03,
+   "ec_efficiency": 1.25,
+   "eps_sec": 1e-10,
+   "eps_cor": 1e-15,
+   "preshared_bits": 8192,
+   "max_attempts": 1,
+   "key_outage": 0.0
+  },
+  "cache_dir": ".cache"
+ },
+ "num_classes": 2,
+ "input_dim": 868,
+ "status": {
+  "state": "no_valid_update",
+  "deployable": false,
+  "returned_model": "untrained initial model",
+  "rounds": 25,
+  "rounds_aggregated": 0,
+  "client_rounds": 125,
+  "updates_accepted": 0,
+  "outcomes": {
+   "qber_above_tolerance": 125
+  }
+ },
+ "best_round": null,
+ "selection": {},
+ "selection_candidates": null,
+ "local_memory": {},
+ "metrics": {
+  "accuracy": 0.7952892275718739,
+  "precision": 0.7973669796752005,
+  "recall": 0.7952892275718739,
+  "f1": 0.7158128570456542,
+  "far": 0.9526916802610114,
+  "auc": 0.27394720946482043,
+  "macro_f1": 0.4870255928445263,
+  "balanced_accuracy": 0.5221150217868206,
+  "mcc": 0.16300201594304595,
+  "errors": 591,
+  "n": 2887,
+  "attack_precision": 0.7951595931252192,
+  "attack_recall": 0.9969217238346526,
+  "attack_f1": 0.8846829268292683,
+  "tn": 29,
+  "fp": 584,
+  "fn": 7,
+  "tp": 2267,
+  "pr_auc": 0.6515649195518849
+ },
+ "per_class": [
+  {
+   "class": "normal",
+   "precision": 0.8055555555555556,
+   "recall": 0.04730831973898858,
+   "f1": 0.08936825885978428,
+   "support": 613
+  },
+  {
+   "class": "attack",
+   "precision": 0.7951595931252192,
+   "recall": 0.9969217238346526,
+   "f1": 0.8846829268292683,
+   "support": 2274
+  }
+ ],
+ "fixed_far": [
+  {
+   "target_far": 0.001,
+   "test_roc_detection": 0.0,
+   "test_roc_false_alarms": 0,
+   "validation_threshold_detection": 0.0,
+   "far_obtained": 0.01468189233278956
+  },
+  {
+   "target_far": 0.005,
+   "test_roc_detection": 0.0,
+   "test_roc_false_alarms": 3,
+   "validation_threshold_detection": 0.0,
+   "far_obtained": 0.01794453507340946
+  },
+  {
+   "target_far": 0.01,
+   "test_roc_detection": 0.0,
+   "test_roc_false_alarms": 6,
+   "validation_threshold_detection": 0.0,
+   "far_obtained": 0.021207177814029365
+  }
+ ],
+ "detection_by_category": [
+  {
+   "category": "backdoor",
+   "n": 9,
+   "correct": 8
+  },
+  {
+   "category": "ddos",
+   "n": 266,
+   "correct": 266
+  },
+  {
+   "category": "dos",
+   "n": 109,
+   "correct": 109
+  },
+  {
+   "category": "injection",
+   "n": 854,
+   "correct": 850
+  },
+  {
+   "category": "mitm",
+   "n": 112,
+   "correct": 110
+  },
+  {
+   "category": "normal",
+   "n": 613,
+   "correct": 29
+  },
+  {
+   "category": "password",
+   "n": 62,
+   "correct": 62
+  },
+  {
+   "category": "ransomware",
+   "n": 50,
+   "correct": 50
+  },
+  {
+   "category": "scanning",
+   "n": 12,
+   "correct": 12
+  },
+  {
+   "category": "xss",
+   "n": 800,
+   "correct": 800
+  }
+ ],
+ "inference_options": [],
+ "clients": [
+  {
+   "client": 0,
+   "flows": 3265,
+   "class_counts": [
+    1629,
+    1636
+   ]
+  },
+  {
+   "client": 1,
+   "flows": 3237,
+   "class_counts": [
+    1599,
+    1638
+   ]
+  },
+  {
+   "client": 2,
+   "flows": 3301,
+   "class_counts": [
+    1664,
+    1637
+   ]
+  },
+  {
+   "client": 3,
+   "flows": 3257,
+   "class_counts": [
+    1620,
+    1637
+   ]
+  },
+  {
+   "client": 4,
+   "flows": 3306,
+   "class_counts": [
+    1671,
+    1635
+   ]
+  }
+ ],
+ "qkd": {
+  "mode": "finite_key",
+  "cipher": "sha256-ctr",
+  "exchanges": 125,
+  "keys_agreed": 0,
+  "outcomes": {
+   "qber_above_tolerance": 125
+  },
+  "mean_qber": 0.25454177754124535,
+  "max_qber": 0.2682277807344332,
+  "traffic": {},
+  "key_bits_n": 7516,
+  "check_bits_k": 7516,
+  "secret_bits_per_session": 1739,
+  "leakage_budget_bits": 1888,
+  "mean_leaked_bits": 0.0,
+  "mean_public_bytes": 136188.976,
+  "mean_processing_s": 0.00033419964798304133,
+  "quantum_time_s_per_session": 0.004,
+  "key_ledger_bits": {
+   "preshared": 40960,
+   "produced": 0,
+   "authentication": 32640,
+   "encryption": 0
+  },
+  "bits_left_per_link": [
+   1664,
+   1664,
+   1664,
+   1664,
+   1664
+  ],
+  "eps_total": 1.2500125e-08
+ },
+ "round_log": [
+  {
+   "round": 1,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2549228312932411,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 2,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2520489622139436,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 3,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25300691857370944,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 4,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25681213411389037,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 5,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2529004789781799,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 6,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2546567323044172,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 7,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25891431612559873,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 8,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2564928153273017,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 9,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25580095795635976,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 10,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.256093666844066,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 11,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2563065460351251,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 12,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25313996806812133,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 13,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2532464076636509,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 14,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.26003193187865886,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 15,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25401809473124,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 16,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25516232038318254,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 17,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2540713145290048,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 18,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25417775412453436,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 19,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25356572645023945,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 20,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2536189462480042,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 21,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2553485896753592,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 22,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2501862692921767,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 23,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2545769026077701,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 24,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.25407131452900483,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 25,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.2503725385843534,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  }
+ ],
+ "history": [],
+ "train_time_s": 0.0934758186340332,
+ "data_access": [
+  {
+   "component": "category vocabulary, scaling",
+   "fitted_on": "pooled training flows (real)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "none"
+  },
+  {
+   "component": "balancing (cvae)",
+   "fitted_on": "pooled training flows (real)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "CNN-AE",
+   "fitted_on": "pooled training flows (real + synthetic)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "PLE bins",
+   "fitted_on": "pooled training flows (real + synthetic)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "classifier",
+   "fitted_on": "local flows, FedAvg on the weights",
+   "raw_flows_seen_by": "the owning client",
+   "labels_used": "normal / attack, attack category"
+  }
+ ],
+ "leakage": {
+  "duplicate_policy": "drop",
+  "strict_duplicates": true,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 28,
+  "conflicting_rows": 10468,
+  "removed_conflicting_vectors": 28,
+  "rows_after_duplicate_policy": 14496,
+  "split_by": "record",
+  "encoded_overlap_before_purge": {
+   "train_test_rows": 10,
+   "train_val_rows": 5,
+   "val_test_rows": 3
+  },
+  "purged_after_encoding": {
+   "val_rows": 5,
+   "test_rows": 13
+  },
+  "encoded_overlap_final": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "signature_overlap": {
+   "ignored_columns": [
+    "duration"
+   ],
+   "unique_signatures": 14496,
+   "largest_signature_rows": 1,
+   "train_test_rows": 0,
+   "test_rows": 2887
+  },
+  "split_sizes": {
+   "train": 10436,
+   "val": 1155,
+   "test": 2887,
+   "test_class_counts": [
+    613,
+    2274
+   ]
+  },
+  "split_fingerprint": "3b4b8fb7fe1833c9"
+ },
+ "metrics_not_applicable": "no update was accepted: these are the metrics of an untrained network"
+}

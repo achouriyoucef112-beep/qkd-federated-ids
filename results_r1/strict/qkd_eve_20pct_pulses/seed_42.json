@@ -1,0 +1,766 @@
+{
+ "protocol": "strict",
+ "variant": "qkd_eve_20pct_pulses",
+ "group": "security",
+ "seed": 42,
+ "extra": {},
+ "code_version": "fc8af64f62d8",
+ "option_names": [],
+ "config": {
+  "seed": 42,
+  "device": "cpu",
+  "output_dir": "results_dedup",
+  "use_balancing": true,
+  "use_feature_extraction": true,
+  "data": {
+   "csv_path": "data/raw/ToN_IoT.csv",
+   "label_column": "label",
+   "binary": true,
+   "normal_value": 0,
+   "test_size": 0.2,
+   "drop_columns": [
+    "ts",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port"
+   ],
+   "extra_label_columns": [
+    "type"
+   ],
+   "val_size": 0.1,
+   "max_categories": 32,
+   "log_transform": true,
+   "frequency_encoding": true,
+   "duplicate_policy": "drop",
+   "conflict_policy": "drop",
+   "timing_columns": [
+    "duration"
+   ],
+   "strict_duplicates": true,
+   "aux_label_column": "type",
+   "split_by": "record",
+   "split_fold": 0,
+   "host_columns": [
+    "src_ip",
+    "dst_ip"
+   ]
+  },
+  "vae": {
+   "latent_dim": 32,
+   "hidden_dims": [
+    256,
+    128
+   ],
+   "epochs": 20,
+   "batch_size": 256,
+   "lr": 0.001,
+   "beta": 1.0,
+   "sampling": "posterior",
+   "snap_categorical": true,
+   "temperature": 0.2,
+   "target_ratio": 1.0,
+   "method": "cvae"
+  },
+  "cnn": {
+   "latent_dim": 32,
+   "channels": [
+    16,
+    32
+   ],
+   "epochs": 15,
+   "batch_size": 256,
+   "lr": 0.001,
+   "supervised_weight": 0.5,
+   "fusion": true,
+   "ple_bins": 64,
+   "fit_on": "balanced"
+  },
+  "diffusion": {
+   "timesteps": 100,
+   "hidden": 256,
+   "time_emb_dim": 64,
+   "eval_timestep": 0,
+   "beta_end": 0.002,
+   "depth": 3,
+   "dropout": 0.1,
+   "clean_prob": 0.7,
+   "noise": "diffusion",
+   "aux_weight": 0.5,
+   "head_blends": [
+    0.0,
+    0.25,
+    0.5
+   ]
+  },
+  "federated": {
+   "num_clients": 5,
+   "rounds": 25,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "batch_size": 128,
+   "aggregation": "fedavg",
+   "lr_schedule": "cosine",
+   "weight_decay": 0.0001,
+   "label_smoothing": 0.0,
+   "local_memory": true,
+   "swa_last": 5,
+   "select_metric": "f1",
+   "partition": "iid",
+   "dirichlet_alpha": 0.5,
+   "stages": "central",
+   "min_category_count": 5,
+   "ple_histogram_bins": 4096,
+   "min_valid_updates": 1,
+   "client_dropout": 0.0,
+   "round_dropout": 0.0,
+   "poisoned_clients": 0
+  },
+  "qkd": {
+   "enabled": true,
+   "mode": "finite_key",
+   "cipher": "sha256-ctr",
+   "key_length": 256,
+   "qber_threshold": 0.11,
+   "eavesdropper": true,
+   "eve_fraction": 0.2,
+   "eve_links": -1,
+   "pulses": 400000,
+   "key_basis_prob": 0.5,
+   "distance_km": 20.0,
+   "attenuation_db_km": 0.2,
+   "detector_efficiency": 0.2,
+   "dark_count": 1e-06,
+   "misalignment": 0.01,
+   "pulse_rate_hz": 100000000.0,
+   "qber_tolerance": 0.03,
+   "ec_efficiency": 1.25,
+   "eps_sec": 1e-10,
+   "eps_cor": 1e-15,
+   "preshared_bits": 8192,
+   "max_attempts": 1,
+   "key_outage": 0.0
+  },
+  "cache_dir": "results_r1/.cache"
+ },
+ "num_classes": 2,
+ "input_dim": 894,
+ "status": {
+  "state": "no_valid_update",
+  "deployable": false,
+  "returned_model": "untrained initial model",
+  "rounds": 25,
+  "rounds_aggregated": 0,
+  "client_rounds": 125,
+  "updates_accepted": 0,
+  "outcomes": {
+   "qber_above_tolerance": 125
+  }
+ },
+ "best_round": null,
+ "selection": {},
+ "selection_candidates": null,
+ "local_memory": {},
+ "metrics": {
+  "accuracy": 0.790003471017008,
+  "precision": 0.7580442440873694,
+  "recall": 0.790003471017008,
+  "f1": 0.700925180343505,
+  "far": 0.9884868421052632,
+  "auc": 0.26420711093616134,
+  "macro_f1": 0.45249075158072033,
+  "balanced_accuracy": 0.5048766845346979,
+  "mcc": 0.06453107127705462,
+  "errors": 605,
+  "n": 2881,
+  "attack_precision": 0.7905923344947735,
+  "attack_recall": 0.998240211174659,
+  "attack_f1": 0.8823643787672565,
+  "tn": 7,
+  "fp": 601,
+  "fn": 4,
+  "tp": 2269,
+  "pr_auc": 0.6498601790826555
+ },
+ "per_class": [
+  {
+   "class": "normal",
+   "precision": 0.6363636363636364,
+   "recall": 0.011513157894736841,
+   "f1": 0.022617124394184167,
+   "support": 608
+  },
+  {
+   "class": "attack",
+   "precision": 0.7905923344947735,
+   "recall": 0.998240211174659,
+   "f1": 0.8823643787672565,
+   "support": 2273
+  }
+ ],
+ "fixed_far": [
+  {
+   "target_far": 0.001,
+   "test_roc_detection": 0.0,
+   "test_roc_false_alarms": 0,
+   "validation_threshold_detection": 0.0004399472063352398,
+   "far_obtained": 0.009868421052631578
+  },
+  {
+   "target_far": 0.005,
+   "test_roc_detection": 0.0,
+   "test_roc_false_alarms": 3,
+   "validation_threshold_detection": 0.0004399472063352398,
+   "far_obtained": 0.014802631578947368
+  },
+  {
+   "target_far": 0.01,
+   "test_roc_detection": 0.0004399472063352398,
+   "test_roc_false_alarms": 6,
+   "validation_threshold_detection": 0.0004399472063352398,
+   "far_obtained": 0.019736842105263157
+  }
+ ],
+ "detection_by_category": [
+  {
+   "category": "backdoor",
+   "n": 9,
+   "correct": 9
+  },
+  {
+   "category": "ddos",
+   "n": 266,
+   "correct": 263
+  },
+  {
+   "category": "dos",
+   "n": 109,
+   "correct": 109
+  },
+  {
+   "category": "injection",
+   "n": 854,
+   "correct": 854
+  },
+  {
+   "category": "mitm",
+   "n": 111,
+   "correct": 111
+  },
+  {
+   "category": "normal",
+   "n": 608,
+   "correct": 7
+  },
+  {
+   "category": "password",
+   "n": 62,
+   "correct": 62
+  },
+  {
+   "category": "ransomware",
+   "n": 50,
+   "correct": 50
+  },
+  {
+   "category": "scanning",
+   "n": 12,
+   "correct": 12
+  },
+  {
+   "category": "xss",
+   "n": 800,
+   "correct": 799
+  }
+ ],
+ "inference_options": [],
+ "clients": [
+  {
+   "client": 0,
+   "flows": 3268,
+   "class_counts": [
+    1632,
+    1636
+   ]
+  },
+  {
+   "client": 1,
+   "flows": 3285,
+   "class_counts": [
+    1647,
+    1638
+   ]
+  },
+  {
+   "client": 2,
+   "flows": 3262,
+   "class_counts": [
+    1625,
+    1637
+   ]
+  },
+  {
+   "client": 3,
+   "flows": 3300,
+   "class_counts": [
+    1663,
+    1637
+   ]
+  },
+  {
+   "client": 4,
+   "flows": 3251,
+   "class_counts": [
+    1616,
+    1635
+   ]
+  }
+ ],
+ "qkd": {
+  "mode": "finite_key",
+  "cipher": "sha256-ctr",
+  "exchanges": 125,
+  "keys_agreed": 0,
+  "outcomes": {
+   "qber_above_tolerance": 125
+  },
+  "mean_qber": 0.05864821713677487,
+  "max_qber": 0.06439595529536987,
+  "traffic": {},
+  "key_bits_n": 7516,
+  "check_bits_k": 7516,
+  "secret_bits_per_session": 1739,
+  "leakage_budget_bits": 1888,
+  "mean_leaked_bits": 0.0,
+  "mean_public_bytes": 136372.064,
+  "mean_processing_s": 0.0003638996799272718,
+  "quantum_time_s_per_session": 0.004,
+  "key_ledger_bits": {
+   "preshared": 40960,
+   "produced": 0,
+   "authentication": 32640,
+   "encryption": 0
+  },
+  "bits_left_per_link": [
+   1664,
+   1664,
+   1664,
+   1664,
+   1664
+  ],
+  "eps_total": 1.2500125e-08
+ },
+ "round_log": [
+  {
+   "round": 1,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.058408728046833426,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 2,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05952634379989356,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 3,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05960617349654072,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 4,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05550824906865354,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 5,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.057982969664715264,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 6,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.06008515167642363,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 7,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.057317722192655664,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 8,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.058302288451303884,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 9,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05987227248536455,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 10,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.056918573709419905,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 11,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.06037786056412986,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 12,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.055987227248536456,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 13,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.0601383714741884,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 14,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.060058541777541254,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 15,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.059739222990952634,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 16,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05755721128259712,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 17,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05723789249600851,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 18,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.056679084619478445,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 19,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.059659393294305474,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 20,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.06027142096860032,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 21,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.058142629058009584,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 22,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.0584619478445982,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 23,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.06016498137307078,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 24,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.06024481106971793,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  },
+  {
+   "round": 25,
+   "accepted": 0,
+   "aggregated": false,
+   "mean_qber": 0.05795635976583289,
+   "outcomes": [
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance",
+    "qber_above_tolerance"
+   ]
+  }
+ ],
+ "history": [],
+ "train_time_s": 0.10278177261352539,
+ "data_access": [
+  {
+   "component": "category vocabulary, scaling",
+   "fitted_on": "pooled training flows (real)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "none"
+  },
+  {
+   "component": "balancing (cvae)",
+   "fitted_on": "pooled training flows (real)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "CNN-AE",
+   "fitted_on": "pooled training flows (real + synthetic)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "PLE bins",
+   "fitted_on": "pooled training flows (real + synthetic)",
+   "raw_flows_seen_by": "one central party",
+   "labels_used": "normal / attack"
+  },
+  {
+   "component": "classifier",
+   "fitted_on": "local flows, FedAvg on the weights",
+   "raw_flows_seen_by": "the owning client",
+   "labels_used": "normal / attack, attack category"
+  }
+ ],
+ "leakage": {
+  "duplicate_policy": "drop",
+  "strict_duplicates": true,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 28,
+  "conflicting_rows": 10468,
+  "removed_conflicting_vectors": 28,
+  "rows_after_duplicate_policy": 14496,
+  "split_by": "record",
+  "encoded_overlap_before_purge": {
+   "train_test_rows": 18,
+   "train_val_rows": 5,
+   "val_test_rows": 4
+  },
+  "purged_after_encoding": {
+   "val_rows": 5,
+   "test_rows": 19
+  },
+  "encoded_overlap_final": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "signature_overlap": {
+   "ignored_columns": [
+    "duration"
+   ],
+   "unique_signatures": 14496,
+   "largest_signature_rows": 1,
+   "train_test_rows": 0,
+   "test_rows": 2881
+  },
+  "split_sizes": {
+   "train": 10436,
+   "val": 1155,
+   "test": 2881,
+   "test_class_counts": [
+    608,
+    2273
+   ]
+  },
+  "split_fingerprint": "a5cbf8be5bb1d391"
+ },
+ "metrics_not_applicable": "no update was accepted: these are the metrics of an untrained network"
+}

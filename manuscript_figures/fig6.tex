@@ -1,0 +1,33 @@
+% Compile with pdfLaTeX. Width of the figure: 372 pt = text width of the manuscript.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}\usetikzlibrary{patterns,arrows.meta,positioning}
+\definecolor{prop}{HTML}{1F5FA8}\definecolor{fed}{HTML}{4FA3E3}\definecolor{rf}{HTML}{0B7A4B}
+\definecolor{hgb}{HTML}{E8862E}\definecolor{mlp}{HTML}{8E5BB5}\definecolor{old}{HTML}{8A8A86}\definecolor{bad}{HTML}{C23B3B}
+\definecolor{ink}{HTML}{222222}\definecolor{ink2}{HTML}{5A5A57}\definecolor{gridc}{HTML}{DDDDD8}
+\pgfplotsset{
+  every axis/.append style={font=\fontsize{8}{9.6}\selectfont,color=ink,axis line style={ink2,line width=.5pt},
+    tick style={ink2,line width=.4pt},tick align=outside,axis x line*=bottom,axis y line*=left,
+    ymajorgrids,xmajorgrids=false,major grid style={gridc,line width=.4pt},title style={font=\bfseries\fontsize{8}{9.6}\selectfont},
+    legend style={draw=none,fill=white,inner sep=1pt,font=\fontsize{8}{9.6}\selectfont,/tikz/every even column/.append style={column sep=7pt}},
+    legend cell align=left,legend columns=-1,scaled ticks=false},
+  colormap={lightblue}{rgb255=(255,255,255) rgb255=(226,237,249) rgb255=(127,178,229)},
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[ybar=1pt,bar width=8.6pt,width=372pt,height=168pt,ymin=0,ymax=29,enlarge x limits=0.16,
+  xtick={1,2,3,4},xticklabels={{EXACT\\no duplicates\strut},{STRICT\\no near-duplicates\strut},{SESSION\\new host pairs\strut},{HOST\\new source hosts\strut}},xticklabel style={align=center},ylabel={False alarm rate (\%)},
+  legend style={at={(0.5,1.03)},anchor=south},legend image code/.code={\draw[#1,draw=none] (0pt,-2.5pt) rectangle (6pt,3.5pt);},
+  error bars/y dir=both,error bars/y explicit,error bars/error bar style={ink2,line width=.5pt},error bars/error mark options={ink2,mark size=1.6pt,rotate=90}]
+\addplot[fill=prop,draw=none] coordinates {(1,0.72) +- (0,0.14) (2,5.67) +- (0,0.96) (3,10.85) +- (0,2.95) (4,16.11) +- (0,10.16)};
+\addplot[fill=fed,draw=none] coordinates {(1,0.82) +- (0,0.16) (2,6.87) +- (0,0.91) (3,11.40) +- (0,3.53) (4,16.36) +- (0,11.98)};
+\addplot[fill=rf,draw=none] coordinates {(1,0.84) +- (0,0.10) (2,5.50) +- (0,0.81) (3,11.15) +- (0,4.03) (4,12.37) +- (0,9.54)};
+\addplot[fill=hgb,draw=none] coordinates {(1,0.67) +- (0,0.17) (2,4.88) +- (0,0.81) (3,11.39) +- (0,4.77) (4,16.18) +- (0,10.58)};
+\addplot[fill=mlp,draw=none] coordinates {(1,0.78) +- (0,0.09) (2,5.83) +- (0,0.72) (3,13.77) +- (0,11.05) (4,15.85) +- (0,10.18)};
+\legend{Proposed,All stages federated,RF (tuned),HGB (tuned),MLP}
+\end{axis}
+\end{tikzpicture}
+\end{document}

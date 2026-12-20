@@ -1,0 +1,10 @@
+{
+  "rows": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "unique_signatures_without_timing": 14524,
+  "legacy_test_rows": 42209,
+  "legacy_test_rows_seen_in_train": 24654,
+  "legacy_test_seen_share": 0.584093439787723,
+  "legacy_test_rows_signature_seen_in_train": 40066
+}

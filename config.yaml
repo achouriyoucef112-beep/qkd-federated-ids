@@ -1,0 +1,153 @@
+# =============================================================================
+# Configuration for the QKD-secured federated IDS pipeline.
+# Edit `data` to point at your dataset, then run:  python main.py --config config.yaml
+# experiments/study.py starts from this file and changes only what each variant names.
+# Every key, with its other options, is documented in src/config.py.
+# =============================================================================
+
+seed: 42
+device: "auto"                 # auto | cpu | cuda
+output_dir: "results_r1/main"
+cache_dir: "results_r1/.cache"
+
+# Ablation toggles (experiments/study.py overrides them).
+use_balancing: true            # class balancing, with vae.method
+use_feature_extraction: true   # CNN-autoencoder feature extraction (fused with input)
+
+# -----------------------------------------------------------------------------
+# Dataset
+# -----------------------------------------------------------------------------
+# ToN-IoT  -> label_column: "label" (binary)  or "type" (multiclass)
+#             normal_value: 0
+#             drop_columns: ts, src_ip, dst_ip, src_port, dst_port
+#             extra_label_columns: ["type"]   (when label_column is "label")
+#
+# BoT-IoT  -> label_column: "attack" (binary) or "category" (multiclass)
+#             normal_value: 0
+#             drop_columns: pkSeqID, stime, ltime, saddr, daddr, sport, dport, seq
+#             extra_label_columns: ["category", "subcategory"]
+# -----------------------------------------------------------------------------
+data:
+  csv_path: "data/raw/ToN_IoT.csv"
+  label_column: "label"
+  binary: true
+  normal_value: 0
+  test_size: 0.2
+  val_size: 0.1                # share of the non-test rows, real samples only -> model selection
+  max_categories: 32           # top-K values per categorical column (rest -> "__other__")
+  log_transform: true          # log1p on heavy-tailed counters (bytes, packets, duration)
+  frequency_encoding: true     # + one frequency-encoded column per categorical feature
+  duplicate_policy: "drop"     # drop = one record per feature vector, before splitting (primary protocol)
+                               # group = keep all rows, duplicates stay on one side of every split
+                               # none = original protocol, leaks duplicates (kept only to measure the leak)
+  conflict_policy: "drop"      # same vector with contradictory labels: drop | majority
+  timing_columns: ["duration"] # a flow's "signature" = its features without these columns
+  strict_duplicates: false     # true = flows sharing a signature count as one flow (see config_strict.yaml)
+  split_by: "record"           # record | session (no host pair on both sides) | host (test hosts never trained on)
+  split_fold: 0                # session / host: which of the 5 folds is the test set
+  host_columns: ["src_ip", "dst_ip"]   # grouping and bootstrap clusters only, never model inputs
+  aux_label_column: "type"     # attack category: auxiliary TRAINING target only (never an input)
+  drop_columns:
+    - "ts"
+    - "src_ip"
+    - "dst_ip"
+    - "src_port"
+    - "dst_port"
+  extra_label_columns:
+    - "type"
+
+# -----------------------------------------------------------------------------
+# Conditional VAE (data balancing)
+# -----------------------------------------------------------------------------
+vae:
+  latent_dim: 32
+  hidden_dims: [256, 128]
+  epochs: 20
+  batch_size: 256
+  lr: 0.001
+  beta: 1.0
+  sampling: "posterior"        # posterior = latent-neighbourhood oversampling | prior
+  snap_categorical: true       # decoded one-hot blocks -> one valid category
+  temperature: 0.2             # spread of the latent perturbation (small = high fidelity)
+  target_ratio: 1.0            # minority classes are raised to ratio x majority size
+  method: "cvae"               # cvae | oversample (copies of real flows) | class_weight
+
+# -----------------------------------------------------------------------------
+# CNN autoencoder (feature extraction)
+# -----------------------------------------------------------------------------
+cnn:
+  latent_dim: 32
+  channels: [16, 32]
+  epochs: 15
+  batch_size: 256
+  lr: 0.001
+  supervised_weight: 0.5       # auxiliary CE on the latent code (supervised AE)
+  fusion: true                 # classifier input = [x, PLE(x), z] (adds, never removes info)
+  ple_bins: 64                 # target-aware piecewise-linear encoding of continuous columns
+  fit_on: "balanced"           # balanced | real (extractor fitted before, and independently of, the balancing)
+
+# -----------------------------------------------------------------------------
+# Diffusion-trained classifier
+# -----------------------------------------------------------------------------
+diffusion:
+  timesteps: 100
+  hidden: 256
+  time_emb_dim: 64
+  depth: 3                     # residual FiLM blocks
+  dropout: 0.1
+  beta_end: 0.002              # final beta of the linear noise schedule (mild corruption)
+  clean_prob: 0.7              # fraction of each batch kept clean (t = 0)
+  noise: "diffusion"           # diffusion | gaussian (one fixed sigma, same mean variance) | none
+  aux_weight: 0.5              # multi-task loss weight of the attack-category head (0 = off)
+  head_blends: [0.0, 0.25, 0.5] # hierarchical inference blend candidates (picked on validation)
+  eval_timestep: 0             # 0 = classify on clean input
+
+# -----------------------------------------------------------------------------
+# Federated learning
+# -----------------------------------------------------------------------------
+federated:
+  num_clients: 5
+  rounds: 25
+  local_epochs: 2
+  lr: 0.001
+  batch_size: 128
+  aggregation: "fedavg"
+  lr_schedule: "cosine"        # client LR decays across rounds
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  swa_last: 5                  # server-side SWA of the last 5 global models (kept only if better on val)
+  local_memory: true           # client-side kNN memory at inference (kNN-Per, ICML'22); lam chosen on val
+  select_metric: "f1"          # the one validation criterion for checkpoint, SWA, head blend and memory
+                               # (ties: lower validation cross-entropy); test accuracy is only reported
+  partition: "iid"             # iid | dirichlet | host
+  dirichlet_alpha: 0.5
+  stages: "central"            # central = encoders, CVAE, CNN-AE and PLE fitted on pooled training flows
+                               # federated = no raw flow or label is ever pooled (src/federated/stages.py)
+  min_valid_updates: 1         # quorum: below it, the round leaves the global model unchanged
+
+# -----------------------------------------------------------------------------
+# Key agreement and protection of the model exchange (simulation)
+# -----------------------------------------------------------------------------
+qkd:
+  enabled: true
+  mode: "finite_key"           # finite_key | demo (first version: 1,280 noiseless pulses, hashing only)
+  cipher: "sha256-ctr"         # sha256-ctr (keystream + HMAC-SHA256) | aes-256-gcm
+  eavesdropper: false          # intercept-resend attack ...
+  eve_fraction: 1.0            # ... on this fraction of the pulses
+  eve_links: -1                # ... of this many client links (-1 = all)
+  pulses: 400000               # per session; at 20 km about 7,500 key bits and 7,500 check bits remain
+  key_basis_prob: 0.5
+  distance_km: 20.0
+  attenuation_db_km: 0.2
+  detector_efficiency: 0.2
+  dark_count: 1.0e-6
+  misalignment: 0.01
+  pulse_rate_hz: 1.0e+8        # assumption, only converts pulses into seconds
+  qber_tolerance: 0.03         # Q_tol, fixed before the session: abort above it
+  ec_efficiency: 1.25          # reconciliation leakage budget, in units of n h(Q_tol)
+  eps_sec: 1.0e-10             # secrecy and correctness errors of one session key
+  eps_cor: 1.0e-15
+  preshared_bits: 8192         # initial secret of each link, pays for authenticating the public channel
+  max_attempts: 1
+  key_length: 256              # demo mode only
+  qber_threshold: 0.11         # demo mode only: asymptotic limit, not a finite-key guarantee

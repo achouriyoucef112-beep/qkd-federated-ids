@@ -1,0 +1,11 @@
+# exact versions used for results_r1 (Python 3.13.18)
+PyYAML==6.0.3
+cryptography==50.0.1
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.5
+pytest==9.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+statsmodels==0.15.0
+torch==2.16.0+cpu

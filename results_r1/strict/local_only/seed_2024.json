@@ -1,0 +1,347 @@
+{
+ "protocol": "strict",
+ "variant": "local_only",
+ "group": "federation",
+ "seed": 2024,
+ "extra": {},
+ "code_version": "fc8af64f62d8",
+ "option_names": [],
+ "config": {
+  "seed": 2024,
+  "device": "cpu",
+  "output_dir": "results_dedup",
+  "use_balancing": true,
+  "use_feature_extraction": true,
+  "data": {
+   "csv_path": "data/raw/ToN_IoT.csv",
+   "label_column": "label",
+   "binary": true,
+   "normal_value": 0,
+   "test_size": 0.2,
+   "drop_columns": [
+    "ts",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port"
+   ],
+   "extra_label_columns": [
+    "type"
+   ],
+   "val_size": 0.1,
+   "max_categories": 32,
+   "log_transform": true,
+   "frequency_encoding": true,
+   "duplicate_policy": "drop",
+   "conflict_policy": "drop",
+   "timing_columns": [
+    "duration"
+   ],
+   "strict_duplicates": true,
+   "aux_label_column": "type",
+   "split_by": "record",
+   "split_fold": 0,
+   "host_columns": [
+    "src_ip",
+    "dst_ip"
+   ]
+  },
+  "vae": {
+   "latent_dim": 32,
+   "hidden_dims": [
+    256,
+    128
+   ],
+   "epochs": 20,
+   "batch_size": 256,
+   "lr": 0.001,
+   "beta": 1.0,
+   "sampling": "posterior",
+   "snap_categorical": true,
+   "temperature": 0.2,
+   "target_ratio": 1.0,
+   "method": "cvae"
+  },
+  "cnn": {
+   "latent_dim": 32,
+   "channels": [
+    16,
+    32
+   ],
+   "epochs": 15,
+   "batch_size": 256,
+   "lr": 0.001,
+   "supervised_weight": 0.5,
+   "fusion": true,
+   "ple_bins": 64,
+   "fit_on": "balanced"
+  },
+  "diffusion": {
+   "timesteps": 100,
+   "hidden": 256,
+   "time_emb_dim": 64,
+   "eval_timestep": 0,
+   "beta_end": 0.002,
+   "depth": 3,
+   "dropout": 0.1,
+   "clean_prob": 0.7,
+   "noise": "diffusion",
+   "aux_weight": 0.5,
+   "head_blends": [
+    0.0,
+    0.25,
+    0.5
+   ]
+  },
+  "federated": {
+   "num_clients": 5,
+   "rounds": 25,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "batch_size": 128,
+   "aggregation": "fedavg",
+   "lr_schedule": "cosine",
+   "weight_decay": 0.0001,
+   "label_smoothing": 0.0,
+   "local_memory": true,
+   "swa_last": 5,
+   "select_metric": "f1",
+   "partition": "iid",
+   "dirichlet_alpha": 0.5,
+   "stages": "central",
+   "min_category_count": 5,
+   "ple_histogram_bins": 4096,
+   "min_valid_updates": 1,
+   "client_dropout": 0.0,
+   "round_dropout": 0.0,
+   "poisoned_clients": 0
+  },
+  "qkd": {
+   "enabled": false,
+   "mode": "finite_key",
+   "cipher": "sha256-ctr",
+   "key_length": 256,
+   "qber_threshold": 0.11,
+   "eavesdropper": false,
+   "eve_fraction": 1.0,
+   "eve_links": -1,
+   "pulses": 400000,
+   "key_basis_prob": 0.5,
+   "distance_km": 20.0,
+   "attenuation_db_km": 0.2,
+   "detector_efficiency": 0.2,
+   "dark_count": 1e-06,
+   "misalignment": 0.01,
+   "pulse_rate_hz": 100000000.0,
+   "qber_tolerance": 0.03,
+   "ec_efficiency": 1.25,
+   "eps_sec": 1e-10,
+   "eps_cor": 1e-15,
+   "preshared_bits": 8192,
+   "max_attempts": 1,
+   "key_outage": 0.0
+  },
+  "cache_dir": "results_r1/.cache"
+ },
+ "metrics": {
+  "accuracy": 0.9772916666666667,
+  "precision": 0.9774101244837528,
+  "recall": 0.9772916666666667,
+  "f1": 0.9771931774558414,
+  "far": 0.06644736842105263,
+  "auc": 0.9945861952140473,
+  "macro_f1": 0.9656222893388364,
+  "balanced_accuracy": 0.9612745552260934,
+  "mcc": 0.9317179798522648,
+  "errors": 65.4,
+  "n": 2880.0,
+  "attack_precision": 0.9823849498147347,
+  "attack_recall": 0.9889964788732394,
+  "attack_f1": 0.985648826464422,
+  "tn": 567.6,
+  "fp": 40.4,
+  "fn": 25.0,
+  "tp": 2247.0,
+  "pr_auc": 0.998194205078702
+ },
+ "per_client": [
+  {
+   "client": 0,
+   "metrics": {
+    "accuracy": 0.9760416666666667,
+    "precision": 0.9760930165050302,
+    "recall": 0.9760416666666667,
+    "f1": 0.9756987913460553,
+    "far": 0.09375,
+    "auc": 0.992400331263899,
+    "macro_f1": 0.9630200239350066,
+    "balanced_accuracy": 0.9504841549295775,
+    "mcc": 0.9271462679010731,
+    "errors": 69,
+    "n": 2880,
+    "attack_precision": 0.9753992231333621,
+    "attack_recall": 0.9947183098591549,
+    "attack_f1": 0.9849640444541294,
+    "tn": 551,
+    "fp": 57,
+    "fn": 12,
+    "tp": 2260,
+    "pr_auc": 0.9969411430212475
+   },
+   "train_time_s": 25.057374954223633
+  },
+  {
+   "client": 1,
+   "metrics": {
+    "accuracy": 0.978125,
+    "precision": 0.9780030246477083,
+    "recall": 0.978125,
+    "f1": 0.9780243815976267,
+    "far": 0.06414473684210527,
+    "auc": 0.9950549307357299,
+    "macro_f1": 0.9668624468276874,
+    "balanced_accuracy": 0.9626459414381023,
+    "mcc": 0.933843879031489,
+    "errors": 63,
+    "n": 2880,
+    "attack_precision": 0.9829470922606034,
+    "attack_recall": 0.9894366197183099,
+    "attack_f1": 0.9861811800833516,
+    "tn": 569,
+    "fp": 39,
+    "fn": 24,
+    "tp": 2248,
+    "pr_auc": 0.9985632053998612
+   },
+   "train_time_s": 23.376780033111572
+  },
+  {
+   "client": 2,
+   "metrics": {
+    "accuracy": 0.9722222222222222,
+    "precision": 0.9730040569961822,
+    "recall": 0.9722222222222222,
+    "f1": 0.9724643202263391,
+    "far": 0.04111842105263158,
+    "auc": 0.9948059036786508,
+    "macro_f1": 0.9590359509313277,
+    "balanced_accuracy": 0.9673369162342476,
+    "mcc": 0.9185184702189519,
+    "errors": 80,
+    "n": 2880,
+    "attack_precision": 0.9888492417484389,
+    "attack_recall": 0.9757922535211268,
+    "attack_f1": 0.9822773593265397,
+    "tn": 583,
+    "fp": 25,
+    "fn": 55,
+    "tp": 2217,
+    "pr_auc": 0.9984121373395141
+   },
+   "train_time_s": 25.043105125427246
+  },
+  {
+   "client": 3,
+   "metrics": {
+    "accuracy": 0.9802083333333333,
+    "precision": 0.9801929013801125,
+    "recall": 0.9802083333333333,
+    "f1": 0.980003635854798,
+    "far": 0.07401315789473684,
+    "auc": 0.995662296145293,
+    "macro_f1": 0.9696819205735022,
+    "balanced_accuracy": 0.960352575982209,
+    "mcc": 0.9399551663661425,
+    "errors": 57,
+    "n": 2880,
+    "attack_precision": 0.9804772234273319,
+    "attack_recall": 0.9947183098591549,
+    "attack_f1": 0.9875464277911296,
+    "tn": 563,
+    "fp": 45,
+    "fn": 12,
+    "tp": 2260,
+    "pr_auc": 0.9987418484852789
+   },
+   "train_time_s": 24.124513626098633
+  },
+  {
+   "client": 4,
+   "metrics": {
+    "accuracy": 0.9798611111111111,
+    "precision": 0.9797576228897313,
+    "recall": 0.9798611111111111,
+    "f1": 0.9797747582543874,
+    "far": 0.05921052631578947,
+    "auc": 0.9950075142466641,
+    "macro_f1": 0.9695111044266577,
+    "balanced_accuracy": 0.9655531875463306,
+    "mcc": 0.9391261157436677,
+    "errors": 58,
+    "n": 2880,
+    "attack_precision": 0.984251968503937,
+    "attack_recall": 0.9903169014084507,
+    "attack_f1": 0.9872751206669592,
+    "tn": 572,
+    "fp": 36,
+    "fn": 22,
+    "tp": 2250,
+    "pr_auc": 0.998312691147609
+   },
+   "train_time_s": 24.50136971473694
+  }
+ ],
+ "leakage": {
+  "duplicate_policy": "drop",
+  "strict_duplicates": true,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 28,
+  "conflicting_rows": 10468,
+  "removed_conflicting_vectors": 28,
+  "rows_after_duplicate_policy": 14496,
+  "split_by": "record",
+  "encoded_overlap_before_purge": {
+   "train_test_rows": 16,
+   "train_val_rows": 4,
+   "val_test_rows": 5
+  },
+  "purged_after_encoding": {
+   "val_rows": 4,
+   "test_rows": 20
+  },
+  "encoded_overlap_final": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "signature_overlap": {
+   "ignored_columns": [
+    "duration"
+   ],
+   "unique_signatures": 14496,
+   "largest_signature_rows": 1,
+   "train_test_rows": 0,
+   "test_rows": 2880
+  },
+  "split_sizes": {
+   "train": 10436,
+   "val": 1156,
+   "test": 2880,
+   "test_class_counts": [
+    608,
+    2272
+   ]
+  },
+  "split_fingerprint": "7e24ff07c25fc498"
+ },
+ "train_time_s": 122.10314345359802,
+ "note": "mean over the clients, each evaluated on the whole test split"
+}

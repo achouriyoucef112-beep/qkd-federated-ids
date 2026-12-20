@@ -1,0 +1,11 @@
+torch>=2.4        # fused AdamW on CPU
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+matplotlib>=3.6
+pyyaml>=6.0
+scipy>=1.9
+cryptography>=42
+# tests only: python -m pytest tests
+pytest>=7.0
+statsmodels>=0.14

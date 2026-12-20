@@ -1,0 +1,51 @@
+{
+  "duplicate_policy": "drop",
+  "strict_duplicates": false,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 6,
+  "conflicting_rows": 6860,
+  "removed_conflicting_vectors": 6,
+  "rows_after_duplicate_policy": 93720,
+  "split_by": "record",
+  "encoded_overlap_before_purge": {
+    "train_test_rows": 118,
+    "train_val_rows": 53,
+    "val_test_rows": 21
+  },
+  "purged_after_encoding": {
+    "val_rows": 53,
+    "test_rows": 134
+  },
+  "encoded_overlap_final": {
+    "train_test_rows": 0,
+    "train_val_rows": 0,
+    "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+    "train_test_rows": 0,
+    "train_val_rows": 0,
+    "val_test_rows": 0
+  },
+  "signature_overlap": {
+    "ignored_columns": [
+      "duration"
+    ],
+    "unique_signatures": 14519,
+    "largest_signature_rows": 9415,
+    "train_test_rows": 16225,
+    "test_rows": 18610
+  },
+  "split_sizes": {
+    "train": 67478,
+    "val": 7445,
+    "test": 18610,
+    "test_class_counts": [
+      4769,
+      13841
+    ]
+  },
+  "split_fingerprint": "2b3065bcdef20e68"
+}

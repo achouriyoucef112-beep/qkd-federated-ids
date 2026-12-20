@@ -1,0 +1,45 @@
+Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_baac87e135a2.pkl
+
+overhead_message
+                                                          0                       1                             2
+protection          SHA-256 keystream + HMAC-SHA256 (paper)  AES-256-GCM (standard)  ChaCha20-Poly1305 (standard)
+message_bytes                                       4575409                 4575409                       4575409
+expansion_bytes                                          32                      16                            16
+seal_ms                                           68.425854                1.180146                      1.437798
+open_ms                                           66.742045                1.137241                      1.268711
+encryption_only_ms                                64.384106                     NaN                           NaN
+tag_only_ms                                        2.793883                     NaN                           NaN
+
+overhead_key
+                                                                                                     0                                                                   1                                                       2
+key_agreement                                         BB84 with finite-key post-processing (simulated)                                                       X25519 + HKDF                                   ML-KEM-768 (FIPS 203)
+computation_ms                                                                                3.293354                                                            0.111459                                                0.127398
+quantum_transmission_ms_assumed                                                                    4.0                                                                 0.0                                                     0.0
+public_bytes                                                                             137656.923077                                                                64.0                                                  2272.0
+preshared_secret_needed                                                                           True                                                               False                                                   False
+key_secrecy_rests_on             quantum mechanics, ideal single-photon devices, authenticated channel  elliptic-curve Diffie-Hellman (broken by a large quantum computer)  module lattices (believed to resist quantum computers)
+
+overhead_round
+                                                                                 0                                        1                                        2                                                 3                       4                       5                                                 6                             7                             8
+key_agreement                     BB84 with finite-key post-processing (simulated)                            X25519 + HKDF                    ML-KEM-768 (FIPS 203)  BB84 with finite-key post-processing (simulated)           X25519 + HKDF   ML-KEM-768 (FIPS 203)  BB84 with finite-key post-processing (simulated)                 X25519 + HKDF         ML-KEM-768 (FIPS 203)
+protection                                 SHA-256 keystream + HMAC-SHA256 (paper)  SHA-256 keystream + HMAC-SHA256 (paper)  SHA-256 keystream + HMAC-SHA256 (paper)                            AES-256-GCM (standard)  AES-256-GCM (standard)  AES-256-GCM (standard)                      ChaCha20-Poly1305 (standard)  ChaCha20-Poly1305 (standard)  ChaCha20-Poly1305 (standard)
+clients                                                                          5                                        5                                        5                                                 5                       5                       5                                                 5                             5                             5
+downlink_bytes                                                            22877205                                 22877205                                 22877205                                          22877125                22877125                22877125                                          22877125                      22877125                      22877125
+uplink_bytes                                                              22877205                                 22877205                                 22877205                                          22877125                22877125                22877125                                          22877125                      22877125                      22877125
+key_agreement_public_bytes                                                  688284                                      320                                    11360                                            688284                     320                   11360                                            688284                           320                         11360
+local_training_ms_all_clients                                          32392.89196                              32392.89196                              32392.89196                                       32392.89196             32392.89196             32392.89196                                       32392.89196                   32392.89196                   32392.89196
+serialisation_ms                                                          28.09965                                  27.4033                                 26.08628                                          25.89269                25.81601                25.84928                                          25.46533                      24.69047                      25.34172
+encryption_and_authentication_ms                                        1351.67899                               1351.67899                               1351.67899                                          23.17387                23.17387                23.17387                                          27.06509                      27.06509                      27.06509
+key_agreement_computation_ms                                              16.46677                                 0.557297                                  0.63699                                          16.46677                0.557297                 0.63699                                          16.46677                      0.557297                       0.63699
+key_agreement_quantum_ms_assumed                                              20.0                                      0.0                                      0.0                                              20.0                     0.0                     0.0                                              20.0                           0.0                           0.0
+aggregation_ms                                                            4.167205                                 4.167205                                 4.167205                                          4.167205                4.167205                4.167205                                          4.167205                      4.167205                      4.167205
+protection_vs_training_pct                                                4.223599                                 4.174485                                 4.174731                                          0.122375                 0.07326                0.073506                                          0.134387                      0.085273                      0.085519
+
+overhead_inference
+                                         0                              1
+detector                        classifier  classifier + local kNN memory
+parameters                         1140876                        1140876
+stored_bytes                       4575409                       18502868
+latency_one_flow_ms               0.519508                       2.678211
+per_flow_in_batch_of_1024_ms       0.02617                       0.169169
+feature_extraction_per_flow_ms    0.013868                       0.013868

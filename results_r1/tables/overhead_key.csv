@@ -1,0 +1,4 @@
+key_agreement,computation_ms,quantum_transmission_ms_assumed,public_bytes,preshared_secret_needed,key_secrecy_rests_on,machine
+BB84 with finite-key post-processing (simulated),4.279415999917546,4.0,137656.92307692306,True,"quantum mechanics, ideal single-photon devices, authenticated channel","Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"
+X25519 + HKDF,0.13663099980476545,0.0,64.0,False,elliptic-curve Diffie-Hellman (broken by a large quantum computer),"Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"
+ML-KEM-768 (FIPS 203),0.15711400055806735,0.0,2272.0,False,module lattices (believed to resist quantum computers),"Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"

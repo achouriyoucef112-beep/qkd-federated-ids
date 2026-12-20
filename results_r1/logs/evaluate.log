@@ -1,0 +1,53 @@
+03:13:41 | INFO | Loaded dataset: 211043 rows x 44 columns
+03:13:41 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+03:13:41 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+03:13:41 | INFO | Task: binary | classes: 2
+03:13:42 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+03:13:42 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+03:13:43 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+03:13:43 | INFO | Feature matrix after encoding: 263 features
+03:13:43 | INFO | Train: 67478 | Validation: 7445 | Test: 18610 samples
+03:13:43 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16225, 'test_rows': 18610}
+{
+  "metrics": {
+    "accuracy": 0.9966684578183772,
+    "precision": 0.9966673541400083,
+    "recall": 0.9966684578183772,
+    "f1": 0.9966677702575504,
+    "far": 0.007129377227930384,
+    "auc": 0.9998159685208985,
+    "macro_f1": 0.9956281782873316,
+    "balanced_accuracy": 0.9954238237767581,
+    "mcc": 0.9912567126298268,
+    "errors": 62,
+    "n": 18610,
+    "attack_precision": 0.997544594497003,
+    "attack_recall": 0.9979770247814465,
+    "attack_f1": 0.9977607627853221,
+    "tn": 4735,
+    "fp": 34,
+    "fn": 28,
+    "tp": 13813,
+    "pr_auc": 0.9999300869952658
+  },
+  "per_class": [
+    {
+      "class": "normal",
+      "precision": 0.9941213520890195,
+      "recall": 0.9928706227720696,
+      "f1": 0.9934955937893412,
+      "support": 4769
+    },
+    {
+      "class": "attack",
+      "precision": 0.997544594497003,
+      "recall": 0.9979770247814465,
+      "f1": 0.9977607627853221,
+      "support": 13841
+    }
+  ]
+}
+FAR 0.1 %: detection 98.13 % on the test ROC; with the validation threshold 97.94 % at an obtained FAR of 0.08 %
+FAR 0.5 %: detection 99.63 % on the test ROC; with the validation threshold 99.70 % at an obtained FAR of 0.55 %
+FAR 1.0 %: detection 99.84 % on the test ROC; with the validation threshold 99.85 % at an obtained FAR of 1.09 %
+Full report: results_r1/main/evaluation.json

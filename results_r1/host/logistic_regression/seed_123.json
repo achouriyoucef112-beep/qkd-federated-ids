@@ -1,0 +1,306 @@
+{
+ "protocol": "host",
+ "variant": "logistic_regression",
+ "group": "main",
+ "seed": 123,
+ "extra": {
+  "model": "Logistic Regression"
+ },
+ "code_version": "fc8af64f62d8",
+ "option_names": [],
+ "config": {
+  "seed": 123,
+  "device": "cpu",
+  "output_dir": "results_dedup",
+  "use_balancing": true,
+  "use_feature_extraction": true,
+  "data": {
+   "csv_path": "data/raw/ToN_IoT.csv",
+   "label_column": "label",
+   "binary": true,
+   "normal_value": 0,
+   "test_size": 0.2,
+   "drop_columns": [
+    "ts",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port"
+   ],
+   "extra_label_columns": [
+    "type"
+   ],
+   "val_size": 0.1,
+   "max_categories": 32,
+   "log_transform": true,
+   "frequency_encoding": true,
+   "duplicate_policy": "drop",
+   "conflict_policy": "drop",
+   "timing_columns": [
+    "duration"
+   ],
+   "strict_duplicates": true,
+   "aux_label_column": "type",
+   "split_by": "host",
+   "split_fold": 2,
+   "host_columns": [
+    "src_ip",
+    "dst_ip"
+   ]
+  },
+  "vae": {
+   "latent_dim": 32,
+   "hidden_dims": [
+    256,
+    128
+   ],
+   "epochs": 20,
+   "batch_size": 256,
+   "lr": 0.001,
+   "beta": 1.0,
+   "sampling": "posterior",
+   "snap_categorical": true,
+   "temperature": 0.2,
+   "target_ratio": 1.0,
+   "method": "cvae"
+  },
+  "cnn": {
+   "latent_dim": 32,
+   "channels": [
+    16,
+    32
+   ],
+   "epochs": 15,
+   "batch_size": 256,
+   "lr": 0.001,
+   "supervised_weight": 0.5,
+   "fusion": true,
+   "ple_bins": 64,
+   "fit_on": "balanced"
+  },
+  "diffusion": {
+   "timesteps": 100,
+   "hidden": 256,
+   "time_emb_dim": 64,
+   "eval_timestep": 0,
+   "beta_end": 0.002,
+   "depth": 3,
+   "dropout": 0.1,
+   "clean_prob": 0.7,
+   "noise": "diffusion",
+   "aux_weight": 0.5,
+   "head_blends": [
+    0.0,
+    0.25,
+    0.5
+   ]
+  },
+  "federated": {
+   "num_clients": 5,
+   "rounds": 25,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "batch_size": 128,
+   "aggregation": "fedavg",
+   "lr_schedule": "cosine",
+   "weight_decay": 0.0001,
+   "label_smoothing": 0.0,
+   "local_memory": true,
+   "swa_last": 5,
+   "select_metric": "f1",
+   "partition": "iid",
+   "dirichlet_alpha": 0.5,
+   "stages": "central",
+   "min_category_count": 5,
+   "ple_histogram_bins": 4096,
+   "min_valid_updates": 1,
+   "client_dropout": 0.0,
+   "round_dropout": 0.0,
+   "poisoned_clients": 0
+  },
+  "qkd": {
+   "enabled": false,
+   "mode": "finite_key",
+   "cipher": "sha256-ctr",
+   "key_length": 256,
+   "qber_threshold": 0.11,
+   "eavesdropper": false,
+   "eve_fraction": 1.0,
+   "eve_links": -1,
+   "pulses": 400000,
+   "key_basis_prob": 0.5,
+   "distance_km": 20.0,
+   "attenuation_db_km": 0.2,
+   "detector_efficiency": 0.2,
+   "dark_count": 1e-06,
+   "misalignment": 0.01,
+   "pulse_rate_hz": 100000000.0,
+   "qber_tolerance": 0.03,
+   "ec_efficiency": 1.25,
+   "eps_sec": 1e-10,
+   "eps_cor": 1e-15,
+   "preshared_bits": 8192,
+   "max_attempts": 1,
+   "key_outage": 0.0
+  },
+  "cache_dir": "results_r1/.cache"
+ },
+ "metrics": {
+  "accuracy": 0.9858809085328423,
+  "precision": 0.9868957182320443,
+  "recall": 0.9858809085328423,
+  "f1": 0.9860825879302203,
+  "far": 0.0,
+  "auc": 0.9999563957897292,
+  "macro_f1": 0.977007015048202,
+  "balanced_accuracy": 0.9913663663663663,
+  "mcc": 0.9550386471591438,
+  "errors": 46,
+  "n": 3258,
+  "attack_precision": 1.0,
+  "attack_recall": 0.9827327327327328,
+  "attack_f1": 0.9912911775842483,
+  "tn": 594,
+  "fp": 0,
+  "fn": 46,
+  "tp": 2618,
+  "pr_auc": 0.9999902922341339
+ },
+ "per_class": [
+  {
+   "class": "normal",
+   "precision": 0.928125,
+   "recall": 1.0,
+   "f1": 0.9627228525121556,
+   "support": 594
+  },
+  {
+   "class": "attack",
+   "precision": 1.0,
+   "recall": 0.9827327327327328,
+   "f1": 0.9912911775842483,
+   "support": 2664
+  }
+ ],
+ "fixed_far": [
+  {
+   "target_far": 0.001,
+   "test_roc_detection": 0.9947447447447447,
+   "test_roc_false_alarms": 0,
+   "validation_threshold_detection": 0.7248498498498499,
+   "far_obtained": 0.0
+  },
+  {
+   "target_far": 0.005,
+   "test_roc_detection": 0.9966216216216216,
+   "test_roc_false_alarms": 2,
+   "validation_threshold_detection": 0.7849099099099099,
+   "far_obtained": 0.0
+  },
+  {
+   "target_far": 0.01,
+   "test_roc_detection": 0.9981231231231231,
+   "test_roc_false_alarms": 5,
+   "validation_threshold_detection": 0.7905405405405406,
+   "far_obtained": 0.0
+  }
+ ],
+ "detection_by_category": [
+  {
+   "category": "ddos",
+   "n": 364,
+   "correct": 357
+  },
+  {
+   "category": "dos",
+   "n": 15,
+   "correct": 8
+  },
+  {
+   "category": "injection",
+   "n": 1848,
+   "correct": 1848
+  },
+  {
+   "category": "mitm",
+   "n": 220,
+   "correct": 196
+  },
+  {
+   "category": "normal",
+   "n": 594,
+   "correct": 594
+  },
+  {
+   "category": "password",
+   "n": 195,
+   "correct": 188
+  },
+  {
+   "category": "scanning",
+   "n": 16,
+   "correct": 15
+  },
+  {
+   "category": "xss",
+   "n": 6,
+   "correct": 6
+  }
+ ],
+ "leakage": {
+  "duplicate_policy": "drop",
+  "strict_duplicates": true,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 28,
+  "conflicting_rows": 10468,
+  "removed_conflicting_vectors": 28,
+  "rows_after_duplicate_policy": 14496,
+  "split_by": "host",
+  "encoded_overlap_before_purge": {
+   "train_test_rows": 5,
+   "train_val_rows": 4,
+   "val_test_rows": 3
+  },
+  "group_overlap": {
+   "test_groups_seen_in_training": 0,
+   "test_groups": 10
+  },
+  "purged_after_encoding": {
+   "val_rows": 4,
+   "test_rows": 5
+  },
+  "encoded_overlap_final": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "signature_overlap": {
+   "ignored_columns": [
+    "duration"
+   ],
+   "unique_signatures": 14496,
+   "largest_signature_rows": 1,
+   "train_test_rows": 0,
+   "test_rows": 3258
+  },
+  "split_sizes": {
+   "train": 10109,
+   "val": 1120,
+   "test": 3258,
+   "test_class_counts": [
+    594,
+    2664
+   ]
+  },
+  "split_fingerprint": "3daa38a3def29ad0"
+ },
+ "train_time_s": 0.7481942176818848
+}

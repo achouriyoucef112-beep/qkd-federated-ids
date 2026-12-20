@@ -1,0 +1,39 @@
+% Compile with pdfLaTeX. Width of the figure: 372 pt = text width of the manuscript.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}\usetikzlibrary{patterns,arrows.meta,positioning}
+\definecolor{prop}{HTML}{1F5FA8}\definecolor{fed}{HTML}{4FA3E3}\definecolor{rf}{HTML}{0B7A4B}
+\definecolor{hgb}{HTML}{E8862E}\definecolor{mlp}{HTML}{8E5BB5}\definecolor{old}{HTML}{8A8A86}\definecolor{bad}{HTML}{C23B3B}
+\definecolor{ink}{HTML}{222222}\definecolor{ink2}{HTML}{5A5A57}\definecolor{gridc}{HTML}{DDDDD8}
+\pgfplotsset{
+  every axis/.append style={font=\fontsize{8}{9.6}\selectfont,color=ink,axis line style={ink2,line width=.5pt},
+    tick style={ink2,line width=.4pt},tick align=outside,axis x line*=bottom,axis y line*=left,
+    ymajorgrids,xmajorgrids=false,major grid style={gridc,line width=.4pt},title style={font=\bfseries\fontsize{8}{9.6}\selectfont},
+    legend style={draw=none,fill=white,inner sep=1pt,font=\fontsize{8}{9.6}\selectfont,/tikz/every even column/.append style={column sep=7pt}},
+    legend cell align=left,legend columns=-1,scaled ticks=false},
+  colormap={lightblue}{rgb255=(255,255,255) rgb255=(226,237,249) rgb255=(127,178,229)},
+}
+\begin{document}
+\usetikzlibrary{calc}
+\begin{tikzpicture}
+\begin{axis}[name=a,width=186pt,height=165pt,ymin=0,ymax=130,xmin=0,xmax=25,title={(a) Updates received},xlabel={Communication round},ylabel={Cumulative model updates},ytick={0,25,50,75,100,125},xtick={0,5,10,15,20,25},
+  legend to name=leg,legend columns=3,legend style={/tikz/every even column/.append style={column sep=9pt}}]
+\addplot[prop,solid,line width=1.4pt] coordinates {(0,0) (1,5.0) (2,10.0) (3,15.0) (4,20.0) (5,25.0) (6,30.0) (7,35.0) (8,40.0) (9,45.0) (10,50.0) (11,55.0) (12,60.0) (13,65.0) (14,70.0) (15,75.0) (16,80.0) (17,85.0) (18,90.0) (19,95.0) (20,100.0) (21,105.0) (22,110.0) (23,115.0) (24,119.8) (25,124.8)};\addlegendentry{No attack}
+\addplot[hgb,solid,line width=1.4pt] coordinates {(0,0) (1,4.0) (2,8.0) (3,12.0) (4,16.0) (5,20.0) (6,24.0) (7,28.0) (8,32.0) (9,36.0) (10,40.0) (11,44.0) (12,48.0) (13,52.0) (14,56.0) (15,60.0) (16,64.0) (17,68.0) (18,72.0) (19,76.0) (20,80.0) (21,84.0) (22,88.0) (23,92.0) (24,96.0) (25,100.0)};\addlegendentry{1 of 5 links intercepted}
+\addplot[rf,densely dashed,line width=1.4pt] coordinates {(0,0) (1,4.0) (2,8.0) (3,12.0) (4,16.0) (5,20.0) (6,23.0) (7,28.0) (8,33.0) (9,38.0) (10,41.0) (11,46.0) (12,48.0) (13,52.0) (14,55.0) (15,60.0) (16,61.0) (17,64.0) (18,68.0) (19,71.0) (20,74.0) (21,76.0) (22,79.0) (23,83.0) (24,85.0) (25,88.0)};\addlegendentry{30\% of rounds lost}
+\addplot[mlp,solid,line width=1.4pt] coordinates {(0,0) (1,2.2) (2,4.6) (3,6.4) (4,8.4) (5,10.4) (6,12.6) (7,15.6) (8,17.8) (9,19.6) (10,22.2) (11,25.0) (12,27.4) (13,30.4) (14,32.8) (15,35.4) (16,38.0) (17,40.4) (18,43.4) (19,46.2) (20,49.2) (21,51.2) (22,54.4) (23,56.6) (24,58.4) (25,61.0)};\addlegendentry{No key half of the time}
+\addplot[bad,solid,line width=1.4pt] coordinates {(0,0) (1,0.0) (2,0.0) (3,0.0) (4,0.0) (5,0.0) (6,0.0) (7,0.0) (8,0.0) (9,0.0) (10,0.0) (11,0.0) (12,0.0) (13,0.0) (14,0.0) (15,0.0) (16,0.0) (17,0.0) (18,0.0) (19,0.0) (20,0.0) (21,0.0) (22,0.0) (23,0.0) (24,0.0) (25,0.0)};\addlegendentry{All links intercepted}
+\end{axis}
+\begin{axis}[name=b,at={(a.south east)},anchor=south west,xshift=44pt,width=186pt,height=165pt,ymin=93,ymax=98,xmin=0,xmax=25,title={(b) Detection quality of the global model},xlabel={Communication round},ylabel={Macro F1-score (\%)},ytick={93,94,95,96,97,98},xtick={0,5,10,15,20,25}]
+\addplot[prop,solid,line width=1.4pt] coordinates {(1,94.76) (2,95.47) (3,95.67) (4,96.03) (5,96.27) (6,96.21) (7,96.13) (8,96.73) (9,96.65) (10,96.74) (11,96.76) (12,96.88) (13,97.02) (14,96.98) (15,97.07) (16,97.04) (17,97.23) (18,97.17) (19,97.15) (20,97.21) (21,97.24) (22,97.26) (23,97.24) (24,97.26) (25,97.23)};
+\addplot[hgb,solid,line width=1.4pt] coordinates {(1,94.28) (2,95.45) (3,95.62) (4,95.87) (5,96.05) (6,96.26) (7,96.15) (8,96.53) (9,96.64) (10,96.50) (11,96.69) (12,96.53) (13,96.76) (14,96.80) (15,97.06) (16,96.99) (17,97.02) (18,97.15) (19,97.07) (20,97.11) (21,97.18) (22,97.12) (23,97.13) (24,97.13) (25,97.14)};
+\addplot[rf,densely dashed,line width=1.4pt] coordinates {(2,95.35) (3,95.53) (4,95.57) (5,96.09) (6,96.21) (7,96.19) (8,96.38) (9,96.29) (10,96.66) (11,96.70) (12,96.80) (13,96.87) (14,96.77) (15,96.95) (16,96.99) (17,97.04) (18,96.94) (19,96.90) (20,96.98) (21,97.08) (22,97.11) (23,97.18) (24,97.19) (25,97.14)};
+\addplot[mlp,solid,line width=1.4pt] coordinates {(1,93.98) (2,94.83) (3,95.04) (4,95.33) (5,95.55) (6,95.86) (7,96.17) (8,95.98) (9,96.14) (10,96.51) (11,96.56) (12,96.68) (13,96.71) (14,96.66) (15,96.84) (16,96.91) (17,96.87) (18,96.97) (19,97.11) (20,97.08) (21,96.99) (22,97.11) (23,97.11) (24,97.10) (25,97.13)};
+\node[anchor=south east,align=right,text=bad,font=\fontsize{8}{9.6}\selectfont] at (axis cs:25,93.1) {All links intercepted:\\no model is trained};
+\end{axis}
+\node[anchor=south] at ($(a.north west)!.5!(b.north east)+(0,16pt)$) {\pgfplotslegendfromname{leg}};
+\end{tikzpicture}
+\end{document}

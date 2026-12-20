@@ -1,0 +1,341 @@
+{
+ "protocol": "exact",
+ "variant": "random_forest_tuned",
+ "group": "main",
+ "seed": 2024,
+ "extra": {
+  "model": "Random Forest"
+ },
+ "code_version": "4c1c7578d17b",
+ "option_names": [],
+ "config": {
+  "seed": 2024,
+  "device": "cpu",
+  "output_dir": "results_r1/main",
+  "use_balancing": true,
+  "use_feature_extraction": true,
+  "data": {
+   "csv_path": "data/raw/ToN_IoT.csv",
+   "label_column": "label",
+   "binary": true,
+   "normal_value": 0,
+   "test_size": 0.2,
+   "drop_columns": [
+    "ts",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port"
+   ],
+   "extra_label_columns": [
+    "type"
+   ],
+   "val_size": 0.1,
+   "max_categories": 32,
+   "log_transform": true,
+   "frequency_encoding": true,
+   "duplicate_policy": "drop",
+   "conflict_policy": "drop",
+   "timing_columns": [
+    "duration"
+   ],
+   "strict_duplicates": false,
+   "aux_label_column": "type",
+   "split_by": "record",
+   "split_fold": 0,
+   "host_columns": [
+    "src_ip",
+    "dst_ip"
+   ]
+  },
+  "vae": {
+   "latent_dim": 32,
+   "hidden_dims": [
+    256,
+    128
+   ],
+   "epochs": 20,
+   "batch_size": 256,
+   "lr": 0.001,
+   "beta": 1.0,
+   "sampling": "posterior",
+   "snap_categorical": true,
+   "temperature": 0.2,
+   "target_ratio": 1.0,
+   "method": "cvae"
+  },
+  "cnn": {
+   "latent_dim": 32,
+   "channels": [
+    16,
+    32
+   ],
+   "epochs": 15,
+   "batch_size": 256,
+   "lr": 0.001,
+   "supervised_weight": 0.5,
+   "fusion": true,
+   "ple_bins": 64,
+   "fit_on": "balanced"
+  },
+  "diffusion": {
+   "timesteps": 100,
+   "hidden": 256,
+   "time_emb_dim": 64,
+   "eval_timestep": 0,
+   "beta_end": 0.002,
+   "depth": 3,
+   "dropout": 0.1,
+   "clean_prob": 0.7,
+   "noise": "diffusion",
+   "aux_weight": 0.5,
+   "head_blends": [
+    0.0,
+    0.25,
+    0.5
+   ]
+  },
+  "federated": {
+   "num_clients": 5,
+   "rounds": 25,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "batch_size": 128,
+   "aggregation": "fedavg",
+   "lr_schedule": "cosine",
+   "weight_decay": 0.0001,
+   "label_smoothing": 0.0,
+   "local_memory": true,
+   "swa_last": 5,
+   "select_metric": "f1",
+   "partition": "iid",
+   "dirichlet_alpha": 0.5,
+   "stages": "central",
+   "min_category_count": 5,
+   "ple_histogram_bins": 4096,
+   "min_valid_updates": 1,
+   "client_dropout": 0.0,
+   "round_dropout": 0.0,
+   "poisoned_clients": 0
+  },
+  "qkd": {
+   "enabled": false,
+   "mode": "finite_key",
+   "cipher": "sha256-ctr",
+   "key_length": 256,
+   "qber_threshold": 0.11,
+   "eavesdropper": false,
+   "eve_fraction": 1.0,
+   "eve_links": -1,
+   "pulses": 400000,
+   "key_basis_prob": 0.5,
+   "distance_km": 20.0,
+   "attenuation_db_km": 0.2,
+   "detector_efficiency": 0.2,
+   "dark_count": 1e-06,
+   "misalignment": 0.01,
+   "pulse_rate_hz": 100000000.0,
+   "qber_tolerance": 0.03,
+   "ec_efficiency": 1.25,
+   "eps_sec": 1e-10,
+   "eps_cor": 1e-15,
+   "preshared_bits": 8192,
+   "max_attempts": 1,
+   "key_outage": 0.0
+  },
+  "cache_dir": ".cache"
+ },
+ "metrics": {
+  "accuracy": 0.9963968808819575,
+  "precision": 0.99639602566506,
+  "recall": 0.9963968808819575,
+  "f1": 0.9963932688217695,
+  "far": 0.010073452256033578,
+  "auc": 0.9998882624341899,
+  "macro_f1": 0.9952641886285113,
+  "balanced_accuracy": 0.9942763613629448,
+  "mcc": 0.9905367315885919,
+  "errors": 67,
+  "n": 18595,
+  "attack_precision": 0.9965365466483873,
+  "attack_recall": 0.9986261749819234,
+  "attack_f1": 0.9975802665318357,
+  "tn": 4717,
+  "fp": 48,
+  "fn": 19,
+  "tp": 13811,
+  "pr_auc": 0.9999596831135978
+ },
+ "per_class": [
+  {
+   "class": "normal",
+   "precision": 0.9959881756756757,
+   "recall": 0.9899265477439664,
+   "f1": 0.9929481107251868,
+   "support": 4765
+  },
+  {
+   "class": "attack",
+   "precision": 0.9965365466483873,
+   "recall": 0.9986261749819234,
+   "f1": 0.9975802665318357,
+   "support": 13830
+  }
+ ],
+ "fixed_far": [
+  {
+   "target_far": 0.001,
+   "test_roc_detection": 0.9862617498192335,
+   "test_roc_false_alarms": 4,
+   "validation_threshold_detection": 0.9644251626898048,
+   "far_obtained": 0.0002098635886673662
+  },
+  {
+   "target_far": 0.005,
+   "test_roc_detection": 0.995589298626175,
+   "test_roc_false_alarms": 23,
+   "validation_threshold_detection": 0.9934201012292119,
+   "far_obtained": 0.0031479538300104933
+  },
+  {
+   "target_far": 0.01,
+   "test_roc_detection": 0.9986261749819234,
+   "test_roc_false_alarms": 47,
+   "validation_threshold_detection": 0.9988430947216197,
+   "far_obtained": 0.010912906610703044
+  }
+ ],
+ "detection_by_category": [
+  {
+   "category": "backdoor",
+   "n": 393,
+   "correct": 391
+  },
+  {
+   "category": "ddos",
+   "n": 2267,
+   "correct": 2265
+  },
+  {
+   "category": "dos",
+   "n": 1289,
+   "correct": 1288
+  },
+  {
+   "category": "injection",
+   "n": 3956,
+   "correct": 3951
+  },
+  {
+   "category": "mitm",
+   "n": 207,
+   "correct": 200
+  },
+  {
+   "category": "normal",
+   "n": 4765,
+   "correct": 4717
+  },
+  {
+   "category": "password",
+   "n": 3047,
+   "correct": 3046
+  },
+  {
+   "category": "ransomware",
+   "n": 51,
+   "correct": 50
+  },
+  {
+   "category": "scanning",
+   "n": 895,
+   "correct": 895
+  },
+  {
+   "category": "xss",
+   "n": 1725,
+   "correct": 1725
+  }
+ ],
+ "leakage": {
+  "duplicate_policy": "drop",
+  "strict_duplicates": false,
+  "rows_loaded": 211043,
+  "unique_feature_vectors": 93726,
+  "rows_repeating_an_earlier_vector": 117317,
+  "conflict_policy": "drop",
+  "conflicting_vectors": 6,
+  "conflicting_rows": 6860,
+  "removed_conflicting_vectors": 6,
+  "rows_after_duplicate_policy": 93720,
+  "split_by": "record",
+  "encoded_overlap_before_purge": {
+   "train_test_rows": 137,
+   "train_val_rows": 51,
+   "val_test_rows": 20
+  },
+  "purged_after_encoding": {
+   "val_rows": 51,
+   "test_rows": 149
+  },
+  "encoded_overlap_final": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "raw_vector_overlap": {
+   "train_test_rows": 0,
+   "train_val_rows": 0,
+   "val_test_rows": 0
+  },
+  "signature_overlap": {
+   "ignored_columns": [
+    "duration"
+   ],
+   "unique_signatures": 14519,
+   "largest_signature_rows": 9415,
+   "train_test_rows": 16277,
+   "test_rows": 18595
+  },
+  "split_sizes": {
+   "train": 67478,
+   "val": 7447,
+   "test": 18595,
+   "test_class_counts": [
+    4765,
+    13830
+   ]
+  },
+  "split_fingerprint": "c0cdde76b5d1f952"
+ },
+ "train_time_s": 95.68507361412048,
+ "features": "plain preprocessed, no synthetic flows",
+ "selection": {
+  "criterion": "validation f1, then validation cross-entropy",
+  "parameters": "max_features=0.2, min_samples_leaf=2",
+  "val_f1": 0.9967738831109,
+  "val_cross_entropy": 0.010917093162966587
+ },
+ "selection_candidates": [
+  {
+   "parameters": "max_features=sqrt, min_samples_leaf=1",
+   "val_f1": 0.9967738831109,
+   "val_cross_entropy": 0.015768812034671457
+  },
+  {
+   "parameters": "max_features=sqrt, min_samples_leaf=2",
+   "val_f1": 0.9963696720778438,
+   "val_cross_entropy": 0.02312406408084116
+  },
+  {
+   "parameters": "max_features=0.2, min_samples_leaf=1",
+   "val_f1": 0.9967738831109,
+   "val_cross_entropy": 0.018708443116720423
+  },
+  {
+   "parameters": "max_features=0.2, min_samples_leaf=2",
+   "val_f1": 0.9967738831109,
+   "val_cross_entropy": 0.010917093162966587
+  }
+ ]
+}

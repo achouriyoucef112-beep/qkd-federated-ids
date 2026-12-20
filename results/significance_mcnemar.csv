@@ -1,0 +1,6 @@
+baseline,errors_baseline,errors_proposed,only_proposed_correct,only_baseline_correct,mcnemar_p,significant_0.05
+Logistic Regression,126,65,74,13,1.59389870813477e-11,True
+Decision Tree,90,65,48,23,0.004065116124638666,True
+Random Forest,71,65,23,17,0.42959050784338615,False
+Gaussian NB,3228,65,3189,26,0.0,True
+MLP,95,65,42,12,5.209447200793526e-05,True

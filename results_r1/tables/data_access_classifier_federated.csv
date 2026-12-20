@@ -1,0 +1,6 @@
+component,fitted_on,raw_flows_seen_by,labels_used
+"category vocabulary, scaling",pooled training flows (real),one central party,none
+balancing (cvae),pooled training flows (real),one central party,normal / attack
+CNN-AE,pooled training flows (real + synthetic),one central party,normal / attack
+PLE bins,pooled training flows (real + synthetic),one central party,normal / attack
+classifier,"local flows, FedAvg on the weights",the owning client,"normal / attack, attack category"

@@ -1,0 +1,51 @@
+% Compile with pdfLaTeX. Width of the figure: 372 pt = text width of the manuscript.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}\usetikzlibrary{patterns,arrows.meta,positioning}
+\definecolor{prop}{HTML}{1F5FA8}\definecolor{fed}{HTML}{4FA3E3}\definecolor{rf}{HTML}{0B7A4B}
+\definecolor{hgb}{HTML}{E8862E}\definecolor{mlp}{HTML}{8E5BB5}\definecolor{old}{HTML}{8A8A86}\definecolor{bad}{HTML}{C23B3B}
+\definecolor{ink}{HTML}{222222}\definecolor{ink2}{HTML}{5A5A57}\definecolor{gridc}{HTML}{DDDDD8}
+\pgfplotsset{
+  every axis/.append style={font=\fontsize{8}{9.6}\selectfont,color=ink,axis line style={ink2,line width=.5pt},
+    tick style={ink2,line width=.4pt},tick align=outside,axis x line*=bottom,axis y line*=left,
+    ymajorgrids,xmajorgrids=false,major grid style={gridc,line width=.4pt},title style={font=\bfseries\fontsize{8}{9.6}\selectfont},
+    legend style={draw=none,fill=white,inner sep=1pt,font=\fontsize{8}{9.6}\selectfont,/tikz/every even column/.append style={column sep=7pt}},
+    legend cell align=left,legend columns=-1,scaled ticks=false},
+  colormap={lightblue}{rgb255=(255,255,255) rgb255=(226,237,249) rgb255=(127,178,229)},
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[name=a,ybar,bar width=19pt,width=172pt,height=158pt,ymin=0,ymax=7900,xmin=0.35,xmax=5.65,title={(a) Secret key per session},
+  xtick={1,2,3,4,5},xticklabels={0 km,0 km,10 km,20 km,50 km},clip=false,
+  ytick={0,2000,4000,6000},ylabel={Provably secret bits},/pgf/number format/1000 sep={,}]
+\addplot[fill=bad,draw=none] coordinates {(1,0)};
+\addplot[fill=prop,draw=none,bar shift=0pt] coordinates {(2,6645) (3,3541) (4,1739) (5,0)};
+\node[anchor=south,font=\fontsize{8}{9.6}\selectfont,yshift=10pt] at (axis cs:1,0) {0};
+\node[anchor=south,font=\fontsize{8}{9.6}\selectfont] at (axis cs:2,6645) {6,645};
+\node[anchor=south,font=\fontsize{8}{9.6}\selectfont] at (axis cs:3,3541) {3,541};
+\node[anchor=south,font=\fontsize{8}{9.6}\selectfont] at (axis cs:4,1739) {1,739};
+\node[anchor=south,font=\fontsize{8}{9.6}\selectfont,yshift=10pt] at (axis cs:5,0) {0};
+\draw[dashed,ink2,line width=.7pt] (axis cs:0.35,512) -- (axis cs:5.65,512);
+\node[anchor=north east,text=ink2,align=right,font=\fontsize{8}{9.6}\selectfont] at (axis cs:5.65,7800) {dashed: 512 bits\\needed per round};
+\draw[ink2,line width=.5pt] ([yshift=-19pt]axis cs:0.6,0) -- ([yshift=-19pt]axis cs:1.4,0) node[midway,below,align=center,text=ink] {1,280\\pulses};
+\draw[ink2,line width=.5pt] ([yshift=-19pt]axis cs:1.6,0) -- ([yshift=-19pt]axis cs:5.4,0) node[midway,below,text=ink] {400,000 pulses};
+\end{axis}
+\begin{axis}[at={(a.south east)},anchor=south west,xshift=44pt,ybar=1pt,bar width=7.1pt,width=196pt,height=158pt,ymin=0,ymax=135,xmin=0.4,xmax=8.6,
+  title={(b) Sessions accepted under attack},xtick={1,...,8},xticklabels={0,5,10,20,30,40,50,100},xlabel={Pulses intercepted (\%)},ylabel={Sessions accepted (\%)},ytick={0,25,50,75,100},
+  legend style={at={(0.5,0.99)},anchor=north,legend columns=1},legend image code/.code={\draw[#1,draw=none] (0pt,-2.5pt) rectangle (6pt,3.5pt);}]
+\addplot[fill=old,draw=none] coordinates {(1,100) (2,100) (3,100) (4,100) (5,99) (6,68.5) (7,22.5) (8,0)};
+\addplot[fill=prop,draw=none] coordinates {(1,100) (2,100) (3,0) (4,0) (5,0) (6,0) (7,0) (8,0)};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:3,0) {0};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:4,0) {0};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:5,0) {0};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:6,0) {0};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:7,0) {0};
+\node[anchor=south,text=prop,xshift=4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:8,0) {0};
+\node[anchor=south,text=ink2,xshift=-4.2pt,inner sep=1pt,font=\fontsize{7.5}{9}\selectfont] at (axis cs:8,0) {0};
+\legend{{11\% rule, 1,280 pulses},{3\% tolerance, finite key}}
+\end{axis}
+\end{tikzpicture}
+\end{document}

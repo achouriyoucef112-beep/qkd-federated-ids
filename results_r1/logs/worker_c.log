@@ -1,0 +1,545 @@
+01:44:24 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_e54b17fe3cc2.pkl
+01:44:24 | INFO | [FL] trimmed_mean | clients=5 sizes=[3266, 3279, 3259, 3266, 3296]
+01:44:32 | INFO | [round  1] loss=0.2990 | test: errors=115 acc=0.9601 far=0.1702 | val_f1=0.9679
+01:44:52 | INFO | [round  5] loss=0.1620 | test: errors=80 acc=0.9723 far=0.0982 | val_f1=0.9781
+01:45:14 | INFO | [round 10] loss=0.1260 | test: errors=70 acc=0.9757 far=0.0802 | val_f1=0.9825
+01:45:37 | INFO | [round 15] loss=0.1032 | test: errors=69 acc=0.9761 far=0.0851 | val_f1=0.9852
+01:46:02 | INFO | [round 20] loss=0.0850 | test: errors=70 acc=0.9757 far=0.0638 | val_f1=0.9852
+01:46:26 | INFO | [round 25] loss=0.0798 | test: errors=67 acc=0.9768 far=0.0687 | val_f1=0.9870
+01:46:26 | INFO | [FL] selected on validation: best round (23), head_blend=0.0 (val f1=0.98870)
+01:46:27 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9886968860426043, 'val_f1': 0.9886968860426043}
+DONE strict/trimmed_mean/123 in 125 s
+01:46:27 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_e54b17fe3cc2.pkl
+01:46:27 | INFO | [FL] fedavg | clients=5 sizes=[3266, 3279, 3259, 3266, 3296]
+01:46:34 | INFO | [round  1] loss=0.2990 | test: errors=119 acc=0.9588 far=0.1768 | val_f1=0.9688
+01:46:57 | INFO | [round  5] loss=0.1643 | test: errors=81 acc=0.9719 far=0.1031 | val_f1=0.9790
+01:47:27 | INFO | [round 10] loss=0.1251 | test: errors=70 acc=0.9757 far=0.0818 | val_f1=0.9825
+01:47:56 | INFO | [round 15] loss=0.1035 | test: errors=69 acc=0.9761 far=0.0851 | val_f1=0.9852
+01:48:27 | INFO | [round 20] loss=0.0852 | test: errors=67 acc=0.9768 far=0.0606 | val_f1=0.9852
+01:48:56 | INFO | [round 25] loss=0.0800 | test: errors=68 acc=0.9764 far=0.0720 | val_f1=0.9870
+01:48:57 | INFO | [FL] selected on validation: best round (25), head_blend=0.25 (val f1=0.98784)
+01:48:57 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9878366637706343, 'val_f1': 0.9878366637706343}
+DONE strict/qkd/123 in 150 s
+01:48:58 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_e54b17fe3cc2.pkl
+01:48:58 | INFO | [FL] fedavg | clients=5 sizes=[3266, 3279, 3259, 3266, 3296]
+01:49:00 | INFO | [round  1] loss=0.3199 | test: errors=108 acc=0.9626 far=0.1293 | val_f1=0.9648
+01:49:03 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['key_outage', 'key_outage', 'key_outage', 'key_outage', 'key_outage'])
+01:49:10 | INFO | [round  5] loss=0.1750 | test: errors=82 acc=0.9716 far=0.0998 | val_f1=0.9746
+01:49:26 | INFO | [round 10] loss=0.1269 | test: errors=79 acc=0.9726 far=0.1031 | val_f1=0.9798
+01:49:40 | INFO | [round 15] loss=0.1079 | test: errors=70 acc=0.9757 far=0.0802 | val_f1=0.9826
+01:49:55 | INFO | [round 20] loss=0.0959 | test: errors=65 acc=0.9775 far=0.0736 | val_f1=0.9852
+01:50:02 | INFO | [round 23] 0 valid update(s) -> global model unchanged (['key_outage', 'key_outage', 'key_outage', 'key_outage', 'key_outage'])
+01:50:07 | INFO | [round 25] loss=0.0837 | test: errors=69 acc=0.9761 far=0.0687 | val_f1=0.9878
+01:50:08 | INFO | [FL] selected on validation: best round (24), head_blend=0.25 (val f1=0.98784)
+01:50:08 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9878366637706343, 'val_f1': 0.9878366637706343}
+DONE strict/qkd_key_outage_50/123 in 71 s
+01:50:09 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_e54b17fe3cc2.pkl
+01:50:09 | INFO | [FL] fedavg | clients=5 sizes=[3266, 3279, 3259, 3266, 3296]
+01:50:14 | INFO | [round  1] loss=0.2990 | test: errors=119 acc=0.9588 far=0.1768 | val_f1=0.9688
+01:50:19 | INFO | [round  3] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:50:32 | INFO | [round  5] loss=0.1731 | test: errors=77 acc=0.9733 far=0.0867 | val_f1=0.9764
+01:50:32 | INFO | [round  6] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:50:55 | INFO | [round 10] loss=0.1380 | test: errors=68 acc=0.9764 far=0.0704 | val_f1=0.9808
+01:51:01 | INFO | [round 12] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:06 | INFO | [round 14] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:12 | INFO | [round 15] loss=0.1103 | test: errors=67 acc=0.9768 far=0.0687 | val_f1=0.9835
+01:51:12 | INFO | [round 16] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:12 | INFO | [round 17] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:30 | INFO | [round 20] loss=0.0952 | test: errors=70 acc=0.9757 far=0.0786 | val_f1=0.9861
+01:51:30 | INFO | [round 21] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:30 | INFO | [round 22] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:36 | INFO | [round 24] 0 valid update(s) -> global model unchanged (['round_lost', 'round_lost', 'round_lost', 'round_lost', 'round_lost'])
+01:51:41 | INFO | [round 25] loss=0.0929 | test: errors=68 acc=0.9764 far=0.0687 | val_f1=0.9861
+01:51:41 | INFO | [FL] selected on validation: SWA of last 5 rounds, head_blend=0.5 (val f1=0.98608)
+01:51:42 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9860778420400038, 'val_f1': 0.9860778420400038}
+DONE strict/qkd_lost_rounds_30/123 in 94 s
+01:51:42 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_e54b17fe3cc2.pkl
+01:51:42 | INFO | [FL] fedavg | clients=5 sizes=[3266, 3279, 3259, 3266, 3296]
+01:51:48 | INFO | [round  1] loss=0.2990 | test: errors=144 acc=0.9501 far=0.2111 | val_f1=0.9503
+01:52:12 | INFO | [round  5] loss=0.1865 | test: errors=81 acc=0.9719 far=0.0998 | val_f1=0.9745
+01:52:41 | INFO | [round 10] loss=0.1428 | test: errors=78 acc=0.9730 far=0.0851 | val_f1=0.9772
+01:53:11 | INFO | [round 15] loss=0.1191 | test: errors=74 acc=0.9744 far=0.0720 | val_f1=0.9826
+01:53:42 | INFO | [round 20] loss=0.1058 | test: errors=75 acc=0.9740 far=0.0573 | val_f1=0.9835
+01:54:12 | INFO | [round 25] loss=0.1019 | test: errors=73 acc=0.9747 far=0.0606 | val_f1=0.9844
+01:54:12 | INFO | [FL] selected on validation: SWA of last 5 rounds, head_blend=0.5 (val f1=0.98694)
+01:54:13 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.986937948133499, 'val_f1': 0.986937948133499}
+DONE strict/poisoned_client_fedavg/123 in 151 s
+01:54:18 | INFO | Loaded dataset: 211043 rows x 44 columns
+01:54:18 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+01:54:18 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+01:54:18 | INFO | Task: binary | classes: 2
+01:54:18 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+01:54:18 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+01:54:19 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+01:54:19 | INFO | Feature matrix after encoding: 261 features
+01:54:19 | INFO | Train: 10436 | Validation: 1156 | Test: 2880 samples
+01:54:19 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2880}
+01:54:19 | INFO | [VAE balancing] class counts before: [2253, 8183] -> target 8183 (sampling=posterior, T=0.2)
+01:54:20 | INFO |   [VAE] epoch 1/20 loss=65.7748
+01:54:23 | INFO |   [VAE] epoch 10/20 loss=14.2346
+01:54:26 | INFO |   [VAE] epoch 20/20 loss=13.5252
+01:54:26 | INFO |   generated 5930 synthetic samples for class 0
+01:54:26 | INFO | [VAE balancing] class counts after:  [8183, 8183]
+01:54:28 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.063771 total=0.15131
+01:54:42 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.002329 total=0.03213
+01:54:50 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.001999 total=0.02977
+01:54:50 | INFO |   [PLE] 38 continuous columns -> 573 dims
+01:54:51 | INFO | [Feature extraction] 261 -> 866 dims (fused [x, PLE(x), CNN-AE z])
+01:54:51 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+01:54:55 | INFO | [round  1] loss=0.3020 | test: errors=75 acc=0.9740 far=0.1020 | val_f1=0.9746
+01:55:13 | INFO | [round  5] loss=0.1561 | test: errors=53 acc=0.9816 far=0.0625 | val_f1=0.9861
+01:55:36 | INFO | [round 10] loss=0.1221 | test: errors=49 acc=0.9830 far=0.0641 | val_f1=0.9852
+01:55:58 | INFO | [round 15] loss=0.1043 | test: errors=43 acc=0.9851 far=0.0477 | val_f1=0.9861
+01:56:20 | INFO | [round 20] loss=0.0869 | test: errors=44 acc=0.9847 far=0.0625 | val_f1=0.9851
+01:56:43 | INFO | [round 25] loss=0.0830 | test: errors=40 acc=0.9861 far=0.0543 | val_f1=0.9878
+01:56:43 | INFO | [FL] selected on validation: best round (13), head_blend=0.5 (val f1=0.98783)
+01:56:44 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9878344129257819, 'val_f1': 0.9878344129257819}
+DONE strict/proposed/2024 in 148 s
+01:56:44 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_811dc3b7611b.pkl
+01:56:45 | INFO | [FL] fedavg | clients=1 sizes=[3304]
+01:56:45 | INFO | [round  1] loss=0.3378 | test: errors=103 acc=0.9642 far=0.1546 | val_f1=0.9608
+01:56:49 | INFO | [round  5] loss=0.1452 | test: errors=72 acc=0.9750 far=0.0855 | val_f1=0.9692
+01:56:55 | INFO | [round 10] loss=0.1100 | test: errors=69 acc=0.9760 far=0.0905 | val_f1=0.9782
+01:56:59 | INFO | [round 15] loss=0.0819 | test: errors=73 acc=0.9747 far=0.0806 | val_f1=0.9784
+01:57:04 | INFO | [round 20] loss=0.0496 | test: errors=75 acc=0.9740 far=0.0806 | val_f1=0.9743
+01:57:09 | INFO | [round 25] loss=0.0428 | test: errors=70 acc=0.9757 far=0.0773 | val_f1=0.9785
+01:57:09 | INFO | [FL] selected on validation: best round (19), head_blend=0.0 (val f1=0.98702)
+01:57:10 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9870213710081448, 'val_f1': 0.9870213710081448}
+01:57:10 | INFO | [FL] fedavg | clients=1 sizes=[3283]
+01:57:11 | INFO | [round  1] loss=0.2940 | test: errors=133 acc=0.9538 far=0.2007 | val_f1=0.9691
+01:57:15 | INFO | [round  5] loss=0.1504 | test: errors=63 acc=0.9781 far=0.0724 | val_f1=0.9740
+01:57:20 | INFO | [round 10] loss=0.1014 | test: errors=64 acc=0.9778 far=0.0707 | val_f1=0.9828
+01:57:24 | INFO | [round 15] loss=0.0731 | test: errors=62 acc=0.9785 far=0.0609 | val_f1=0.9828
+01:57:29 | INFO | [round 20] loss=0.0516 | test: errors=66 acc=0.9771 far=0.0641 | val_f1=0.9742
+01:57:33 | INFO | [round 25] loss=0.0484 | test: errors=65 acc=0.9774 far=0.0576 | val_f1=0.9700
+01:57:33 | INFO | [FL] selected on validation: best round (10), head_blend=0.5 (val f1=0.98281)
+01:57:34 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9828093085551648, 'val_f1': 0.9828093085551648}
+01:57:34 | INFO | [FL] fedavg | clients=1 sizes=[3262]
+01:57:35 | INFO | [round  1] loss=0.2847 | test: errors=188 acc=0.9347 far=0.2993 | val_f1=0.9453
+01:57:39 | INFO | [round  5] loss=0.1246 | test: errors=67 acc=0.9767 far=0.0806 | val_f1=0.9826
+01:57:44 | INFO | [round 10] loss=0.0901 | test: errors=81 acc=0.9719 far=0.1217 | val_f1=0.9779
+01:57:49 | INFO | [round 15] loss=0.0648 | test: errors=65 acc=0.9774 far=0.0691 | val_f1=0.9824
+01:57:54 | INFO | [round 20] loss=0.0476 | test: errors=63 acc=0.9781 far=0.0740 | val_f1=0.9824
+01:57:59 | INFO | [round 25] loss=0.0453 | test: errors=66 acc=0.9771 far=0.0707 | val_f1=0.9824
+01:57:59 | INFO | [FL] selected on validation: best round (14), head_blend=0.5 (val f1=1.00000)
+01:57:59 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 1.0, 'val_f1': 1.0}
+01:58:00 | INFO | [FL] fedavg | clients=1 sizes=[3229]
+01:58:01 | INFO | [round  1] loss=0.3051 | test: errors=87 acc=0.9698 far=0.1168 | val_f1=0.9736
+01:58:05 | INFO | [round  5] loss=0.1743 | test: errors=79 acc=0.9726 far=0.0954 | val_f1=0.9826
+01:58:10 | INFO | [round 10] loss=0.1141 | test: errors=74 acc=0.9743 far=0.0839 | val_f1=0.9870
+01:58:14 | INFO | [round 15] loss=0.0900 | test: errors=57 acc=0.9802 far=0.0691 | val_f1=0.9913
+01:58:19 | INFO | [round 20] loss=0.0594 | test: errors=65 acc=0.9774 far=0.0707 | val_f1=0.9913
+01:58:24 | INFO | [round 25] loss=0.0613 | test: errors=70 acc=0.9757 far=0.0625 | val_f1=0.9870
+01:58:24 | INFO | [FL] selected on validation: best round (15), head_blend=0.5 (val f1=0.99128)
+01:58:24 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9912754595131643, 'val_f1': 0.9912754595131643}
+01:58:25 | INFO | [FL] fedavg | clients=1 sizes=[3288]
+01:58:26 | INFO | [round  1] loss=0.2743 | test: errors=92 acc=0.9681 far=0.1250 | val_f1=0.9693
+01:58:29 | INFO | [round  5] loss=0.1419 | test: errors=63 acc=0.9781 far=0.0773 | val_f1=0.9913
+01:58:34 | INFO | [round 10] loss=0.1033 | test: errors=109 acc=0.9622 far=0.1776 | val_f1=0.9688
+01:58:39 | INFO | [round 15] loss=0.0787 | test: errors=55 acc=0.9809 far=0.0592 | val_f1=0.9869
+01:58:44 | INFO | [round 20] loss=0.0564 | test: errors=61 acc=0.9788 far=0.0444 | val_f1=0.9826
+01:58:49 | INFO | [round 25] loss=0.0394 | test: errors=61 acc=0.9788 far=0.0510 | val_f1=0.9740
+01:58:49 | INFO | [FL] selected on validation: best round (14), head_blend=0.25 (val f1=0.99128)
+01:58:49 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9912754595131643, 'val_f1': 0.9912754595131643}
+DONE strict/local_only/2024 in 125 s
+01:58:50 | INFO | Loaded dataset: 211043 rows x 44 columns
+01:58:51 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+01:58:51 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+01:58:51 | INFO | Task: binary | classes: 2
+01:58:51 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+01:58:51 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+01:58:51 | INFO |   client 0: 1631 flows, classes [4, 1627]
+01:58:51 | INFO |   client 1: 2958 flows, classes [1063, 1895]
+01:58:51 | INFO |   client 2: 1121 flows, classes [306, 815]
+01:58:51 | INFO |   client 3: 2836 flows, classes [22, 2814]
+01:58:51 | INFO |   client 4: 1890 flows, classes [858, 1032]
+01:58:51 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+01:58:51 | INFO | Feature matrix after encoding: 163 features
+01:58:52 | INFO | Train: 10436 | Validation: 1145 | Test: 2848 samples
+01:58:52 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2848}
+01:58:56 | INFO | [Fed. CVAE] 20 rounds, loss 95.122 -> 15.849
+01:58:56 | INFO | [Fed. balancing] class counts [2253, 8183] -> [8183, 8183]
+01:59:12 | INFO | [Fed. CNN-AE] 15 rounds, recon mse 0.13557 -> 0.00342
+01:59:12 | INFO | [Fed. PLE] 38 continuous columns -> 580 dims
+01:59:12 | INFO | [Fed. feature extraction] 163 -> 775 dims
+01:59:12 | INFO | [FL] fedavg | clients=5 sizes=[1642, 5756, 1926, 2894, 4148]
+01:59:17 | INFO | [round  1] loss=0.2595 | test: errors=146 acc=0.9487 far=0.2396 | val_f1=0.9538
+01:59:35 | INFO | [round  5] loss=0.1389 | test: errors=66 acc=0.9768 far=0.0747 | val_f1=0.9746
+01:59:57 | INFO | [round 10] loss=0.1010 | test: errors=81 acc=0.9716 far=0.1302 | val_f1=0.9741
+02:00:19 | INFO | [round 15] loss=0.0811 | test: errors=63 acc=0.9779 far=0.0747 | val_f1=0.9815
+02:00:41 | INFO | [round 20] loss=0.0732 | test: errors=62 acc=0.9782 far=0.0764 | val_f1=0.9833
+02:01:03 | INFO | [round 25] loss=0.0716 | test: errors=58 acc=0.9796 far=0.0608 | val_f1=0.9824
+02:01:04 | INFO | [FL] selected on validation: best round (19), head_blend=0.25 (val f1=0.98415)
+02:01:04 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9841515529728871, 'val_f1': 0.9841515529728871}
+DONE strict/e2e_dirichlet_0.5/2024 in 135 s
+02:01:05 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:01:05 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:01:06 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:01:06 | INFO | Task: binary | classes: 2
+02:01:06 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:01:06 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:01:06 | INFO |   client 0: 2923 flows, classes [31, 2892]
+02:01:06 | INFO |   client 1: 2659 flows, classes [0, 2659]
+02:01:06 | INFO |   client 2: 1912 flows, classes [0, 1912]
+02:01:06 | INFO |   client 3: 1471 flows, classes [1198, 273]
+02:01:06 | INFO |   client 4: 1471 flows, classes [1024, 447]
+02:01:07 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:01:07 | INFO | Feature matrix after encoding: 179 features
+02:01:07 | INFO | Train: 10436 | Validation: 1146 | Test: 2856 samples
+02:01:07 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2856}
+02:01:12 | INFO | [Fed. CVAE] 20 rounds, loss 108.051 -> 20.511
+02:01:12 | INFO | [Fed. balancing] class counts [2253, 8183] -> [8183, 8183]
+02:01:29 | INFO | [Fed. CNN-AE] 15 rounds, recon mse 0.14365 -> 0.00515
+02:01:29 | INFO | [Fed. PLE] 38 continuous columns -> 603 dims
+02:01:29 | INFO | [Fed. feature extraction] 179 -> 814 dims
+02:01:29 | INFO | [FL] fedavg | clients=5 sizes=[3005, 2659, 1912, 4624, 4166]
+02:01:33 | INFO | [round  1] loss=0.1534 | test: errors=583 acc=0.7959 far=0.9983 | val_f1=0.7050
+02:01:51 | INFO | [round  5] loss=0.0891 | test: errors=127 acc=0.9555 far=0.1507 | val_f1=0.9594
+02:02:13 | INFO | [round 10] loss=0.0749 | test: errors=146 acc=0.9489 far=0.2158 | val_f1=0.9559
+02:02:35 | INFO | [round 15] loss=0.0649 | test: errors=90 acc=0.9685 far=0.1096 | val_f1=0.9682
+02:02:58 | INFO | [round 20] loss=0.0572 | test: errors=100 acc=0.9650 far=0.0908 | val_f1=0.9632
+02:03:19 | INFO | [round 25] loss=0.0577 | test: errors=95 acc=0.9667 far=0.0702 | val_f1=0.9643
+02:03:19 | INFO | [FL] selected on validation: best round (23), head_blend=0.0 (val f1=0.96833)
+02:03:20 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9683322428151198, 'val_f1': 0.9683322428151198}
+DONE strict/e2e_host/2024 in 136 s
+02:03:20 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_811dc3b7611b.pkl
+02:03:20 | INFO | [FL] fedavg | clients=5 sizes=[3000, 2659, 1912, 4602, 4193]
+02:03:25 | INFO | [round  1] loss=0.1277 | test: errors=586 acc=0.7965 far=0.9638 | val_f1=0.7036
+02:03:43 | INFO | [round  5] loss=0.0821 | test: errors=95 acc=0.9670 far=0.1184 | val_f1=0.9694
+02:04:06 | INFO | [round 10] loss=0.0759 | test: errors=107 acc=0.9628 far=0.1645 | val_f1=0.9682
+02:04:27 | INFO | [round 15] loss=0.0608 | test: errors=143 acc=0.9503 far=0.0789 | val_f1=0.9529
+02:04:49 | INFO | [round 20] loss=0.0525 | test: errors=85 acc=0.9705 far=0.0707 | val_f1=0.9687
+02:05:11 | INFO | [round 25] loss=0.0527 | test: errors=99 acc=0.9656 far=0.0576 | val_f1=0.9724
+02:05:11 | INFO | [FL] selected on validation: best round (24), head_blend=0.0 (val f1=0.97304)
+02:05:12 | INFO | [FL] local kNN memory: {'lam': 0.2, 'k': 1, 'tau': 0.1, 'val_f1_without': 0.9730412418970361, 'val_f1': 0.9731231966962247}
+DONE strict/classifier_host/2024 in 113 s
+02:05:13 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_811dc3b7611b.pkl
+02:05:13 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+02:05:17 | INFO | [round  1] loss=0.2949 | test: errors=77 acc=0.9733 far=0.1069 | val_f1=0.9746
+02:05:34 | INFO | [round  5] loss=0.1552 | test: errors=56 acc=0.9806 far=0.0707 | val_f1=0.9835
+02:05:56 | INFO | [round 10] loss=0.1261 | test: errors=53 acc=0.9816 far=0.0757 | val_f1=0.9825
+02:06:17 | INFO | [round 15] loss=0.0991 | test: errors=42 acc=0.9854 far=0.0493 | val_f1=0.9861
+02:06:39 | INFO | [round 20] loss=0.0845 | test: errors=36 acc=0.9875 far=0.0461 | val_f1=0.9835
+02:07:01 | INFO | [round 25] loss=0.0818 | test: errors=41 acc=0.9858 far=0.0559 | val_f1=0.9860
+02:07:01 | INFO | [FL] selected on validation: best round (8), head_blend=0.0 (val f1=0.98783)
+02:07:02 | INFO | [FL] local kNN memory: {'lam': 0.3, 'k': 4, 'tau': 0.1, 'val_f1_without': 0.9878344129257819, 'val_f1': 0.9887290824855136}
+DONE strict/gaussian_noise/2024 in 110 s
+02:07:03 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:07:03 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:07:03 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:07:03 | INFO | Task: binary | classes: 2
+02:07:04 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:07:04 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:07:04 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:07:04 | INFO | Feature matrix after encoding: 261 features
+02:07:04 | INFO | Train: 10436 | Validation: 1156 | Test: 2880 samples
+02:07:04 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2880}
+02:07:04 | INFO | [skip] balancing disabled
+02:07:05 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.129257 total=0.25247
+02:07:15 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.004789 total=0.05226
+02:07:21 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.004544 total=0.04995
+02:07:21 | INFO |   [PLE] 36 continuous columns -> 481 dims
+02:07:21 | INFO | [Feature extraction] 261 -> 774 dims (fused [x, PLE(x), CNN-AE z])
+02:07:21 | INFO | [FL] fedavg | clients=5 sizes=[2087, 2089, 2088, 2087, 2085]
+02:07:24 | INFO | [round  1] loss=0.5182 | test: errors=91 acc=0.9684 far=0.1316 | val_f1=0.9684
+02:07:35 | INFO | [round  5] loss=0.2666 | test: errors=67 acc=0.9767 far=0.0921 | val_f1=0.9808
+02:07:49 | INFO | [round 10] loss=0.2053 | test: errors=54 acc=0.9812 far=0.0707 | val_f1=0.9834
+02:08:03 | INFO | [round 15] loss=0.1685 | test: errors=47 acc=0.9837 far=0.0609 | val_f1=0.9843
+02:08:18 | INFO | [round 20] loss=0.1453 | test: errors=44 acc=0.9847 far=0.0592 | val_f1=0.9834
+02:08:32 | INFO | [round 25] loss=0.1390 | test: errors=43 acc=0.9851 far=0.0543 | val_f1=0.9843
+02:08:32 | INFO | [FL] selected on validation: best round (12), head_blend=0.25 (val f1=0.98698)
+02:08:32 | INFO | [FL] local kNN memory: {'lam': 0.5, 'k': 4, 'tau': 3.0, 'val_f1_without': 0.9869753857195652, 'val_f1': 0.9878344129257819}
+DONE strict/no_balancing/2024 in 91 s
+02:08:34 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:08:34 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:08:34 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:08:34 | INFO | Task: binary | classes: 2
+02:08:34 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:08:34 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:08:35 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:08:35 | INFO | Feature matrix after encoding: 261 features
+02:08:35 | INFO | Train: 10436 | Validation: 1156 | Test: 2880 samples
+02:08:35 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2880}
+02:08:35 | INFO | [VAE balancing] class counts before: [2253, 8183] -> target 8183 (sampling=posterior, T=0.2)
+02:08:35 | INFO |   [VAE] epoch 1/20 loss=65.7748
+02:08:38 | INFO |   [VAE] epoch 10/20 loss=14.2346
+02:08:41 | INFO |   [VAE] epoch 20/20 loss=13.5252
+02:08:41 | INFO |   generated 5930 synthetic samples for class 0
+02:08:41 | INFO | [VAE balancing] class counts after:  [8183, 8183]
+02:08:41 | INFO | [skip] CNN-AE feature extraction disabled
+02:08:41 | INFO | [FL] fedavg | clients=5 sizes=[3304, 3283, 3262, 3229, 3288]
+02:08:45 | INFO | [round  1] loss=0.5124 | test: errors=132 acc=0.9542 far=0.1941 | val_f1=0.9562
+02:09:01 | INFO | [round  5] loss=0.3528 | test: errors=108 acc=0.9625 far=0.1628 | val_f1=0.9634
+02:09:21 | INFO | [round 10] loss=0.3006 | test: errors=94 acc=0.9674 far=0.1382 | val_f1=0.9709
+02:09:41 | INFO | [round 15] loss=0.2516 | test: errors=83 acc=0.9712 far=0.1151 | val_f1=0.9754
+02:10:02 | INFO | [round 20] loss=0.2247 | test: errors=89 acc=0.9691 far=0.1118 | val_f1=0.9719
+02:10:22 | INFO | [round 25] loss=0.2102 | test: errors=71 acc=0.9753 far=0.0839 | val_f1=0.9808
+02:10:23 | INFO | [FL] selected on validation: best round (24), head_blend=0.0 (val f1=0.98171)
+02:10:23 | INFO | [FL] local kNN memory: {'lam': 0.6, 'k': 4, 'tau': 3.0, 'val_f1_without': 0.9817093558858117, 'val_f1': 0.986075068802734}
+DONE strict/no_feature_extraction/2024 in 111 s
+02:10:25 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:10:25 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:10:25 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:10:25 | INFO | Task: binary | classes: 2
+02:10:25 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:10:25 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:10:25 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:10:25 | INFO | Feature matrix after encoding: 261 features
+02:10:26 | INFO | Train: 10436 | Validation: 1156 | Test: 2880 samples
+02:10:26 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2880}
+02:10:27 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.129257 total=0.25247
+02:10:37 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.004789 total=0.05226
+02:10:43 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.004544 total=0.04995
+02:10:43 | INFO |   [PLE] 36 continuous columns -> 481 dims
+02:10:43 | INFO | [Oversampling] class counts [2253, 8183] -> [8183, 8183]
+02:10:43 | INFO | [Feature extraction] 261 -> 774 dims (fused [x, PLE(x), CNN-AE z])
+02:10:43 | INFO | [FL] fedavg | clients=5 sizes=[3287, 3272, 3258, 3300, 3249]
+02:10:48 | INFO | [round  1] loss=0.4632 | test: errors=153 acc=0.9469 far=0.0493 | val_f1=0.9528
+02:11:05 | INFO | [round  5] loss=0.2181 | test: errors=112 acc=0.9611 far=0.0214 | val_f1=0.9653
+02:11:26 | INFO | [round 10] loss=0.1747 | test: errors=65 acc=0.9774 far=0.0280 | val_f1=0.9854
+02:11:48 | INFO | [round 15] loss=0.1318 | test: errors=70 acc=0.9757 far=0.0312 | val_f1=0.9845
+02:12:09 | INFO | [round 20] loss=0.1119 | test: errors=55 acc=0.9809 far=0.0312 | val_f1=0.9853
+02:12:31 | INFO | [round 25] loss=0.1068 | test: errors=52 acc=0.9819 far=0.0312 | val_f1=0.9871
+02:12:31 | INFO | [FL] selected on validation: best round (11), head_blend=0.0 (val f1=0.98791)
+02:12:31 | INFO | [FL] local kNN memory: {'lam': 0.2, 'k': 32, 'tau': 3.0, 'val_f1_without': 0.9879071274315698, 'val_f1': 0.9887626394396235}
+DONE strict/balance_oversample/2024 in 128 s
+02:12:33 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:12:33 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:12:33 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:12:33 | INFO | Task: binary | classes: 2
+02:12:34 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:12:34 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:12:34 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:12:34 | INFO | Feature matrix after encoding: 262 features
+02:12:34 | INFO | Train: 10436 | Validation: 1155 | Test: 2887 samples
+02:12:34 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2887}
+02:12:34 | INFO | [VAE balancing] class counts before: [2253, 8183] -> target 8183 (sampling=posterior, T=0.2)
+02:12:34 | INFO |   [VAE] epoch 1/20 loss=66.9462
+02:12:37 | INFO |   [VAE] epoch 10/20 loss=14.2796
+02:12:40 | INFO |   [VAE] epoch 20/20 loss=13.6420
+02:12:40 | INFO |   generated 5930 synthetic samples for class 0
+02:12:40 | INFO | [VAE balancing] class counts after:  [8183, 8183]
+02:12:42 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.044892 total=0.12509
+02:12:56 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.002095 total=0.03010
+02:13:05 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.001914 total=0.02773
+02:13:05 | INFO |   [PLE] 38 continuous columns -> 574 dims
+02:13:05 | INFO | [Feature extraction] 262 -> 868 dims (fused [x, PLE(x), CNN-AE z])
+02:13:06 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+02:13:10 | INFO | [round  1] loss=0.2996 | test: errors=105 acc=0.9636 far=0.1419 | val_f1=0.9522
+02:13:26 | INFO | [round  5] loss=0.1595 | test: errors=73 acc=0.9747 far=0.0914 | val_f1=0.9614
+02:13:48 | INFO | [round 10] loss=0.1274 | test: errors=65 acc=0.9775 far=0.0816 | val_f1=0.9641
+02:14:10 | INFO | [round 15] loss=0.1023 | test: errors=57 acc=0.9803 far=0.0636 | val_f1=0.9685
+02:14:33 | INFO | [round 20] loss=0.0880 | test: errors=55 acc=0.9809 far=0.0653 | val_f1=0.9676
+02:14:55 | INFO | [round 25] loss=0.0824 | test: errors=54 acc=0.9813 far=0.0587 | val_f1=0.9703
+02:14:56 | INFO | [FL] selected on validation: best round (21), head_blend=0.0 (val f1=0.97302)
+02:14:56 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9730170989541305, 'val_f1': 0.9730170989541305}
+DONE strict/proposed/31337 in 144 s
+02:14:57 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_b70fa11adf7a.pkl
+02:14:57 | INFO | [FL] fedavg | clients=1 sizes=[3265]
+02:14:58 | INFO | [round  1] loss=0.3247 | test: errors=163 acc=0.9435 far=0.2414 | val_f1=0.9501
+02:15:02 | INFO | [round  5] loss=0.1656 | test: errors=76 acc=0.9737 far=0.0783 | val_f1=0.9698
+02:15:07 | INFO | [round 10] loss=0.1022 | test: errors=132 acc=0.9543 far=0.2055 | val_f1=0.9458
+02:15:12 | INFO | [round 15] loss=0.0766 | test: errors=73 acc=0.9747 far=0.0799 | val_f1=0.9570
+02:15:16 | INFO | [round 20] loss=0.0492 | test: errors=84 acc=0.9709 far=0.0881 | val_f1=0.9742
+02:15:21 | INFO | [round 25] loss=0.0413 | test: errors=78 acc=0.9730 far=0.0783 | val_f1=0.9698
+02:15:21 | INFO | [FL] selected on validation: best round (13), head_blend=0.5 (val f1=0.98293)
+02:15:21 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9829273123390772, 'val_f1': 0.9829273123390772}
+02:15:22 | INFO | [FL] fedavg | clients=1 sizes=[3237]
+02:15:23 | INFO | [round  1] loss=0.3083 | test: errors=196 acc=0.9321 far=0.1142 | val_f1=0.9326
+02:15:27 | INFO | [round  5] loss=0.1466 | test: errors=114 acc=0.9605 far=0.0636 | val_f1=0.9494
+02:15:31 | INFO | [round 10] loss=0.0998 | test: errors=71 acc=0.9754 far=0.0914 | val_f1=0.9698
+02:15:35 | INFO | [round 15] loss=0.0635 | test: errors=106 acc=0.9633 far=0.1566 | val_f1=0.9609
+02:15:40 | INFO | [round 20] loss=0.0430 | test: errors=70 acc=0.9758 far=0.0734 | val_f1=0.9659
+02:15:45 | INFO | [round 25] loss=0.0274 | test: errors=66 acc=0.9771 far=0.0767 | val_f1=0.9615
+02:15:45 | INFO | [FL] selected on validation: best round (13), head_blend=0.5 (val f1=0.97002)
+02:15:45 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.970021101833175, 'val_f1': 0.970021101833175}
+02:15:46 | INFO | [FL] fedavg | clients=1 sizes=[3301]
+02:15:47 | INFO | [round  1] loss=0.3338 | test: errors=139 acc=0.9519 far=0.1843 | val_f1=0.9510
+02:15:51 | INFO | [round  5] loss=0.1779 | test: errors=106 acc=0.9633 far=0.1566 | val_f1=0.9688
+02:15:56 | INFO | [round 10] loss=0.0962 | test: errors=74 acc=0.9744 far=0.0930 | val_f1=0.9691
+02:16:01 | INFO | [round 15] loss=0.0682 | test: errors=97 acc=0.9664 far=0.0816 | val_f1=0.9693
+02:16:06 | INFO | [round 20] loss=0.0407 | test: errors=85 acc=0.9706 far=0.0832 | val_f1=0.9691
+02:16:11 | INFO | [round 25] loss=0.0291 | test: errors=86 acc=0.9702 far=0.0865 | val_f1=0.9691
+02:16:11 | INFO | [FL] selected on validation: best round (22), head_blend=0.5 (val f1=0.97361)
+02:16:11 | INFO | [FL] local kNN memory: {'lam': 0.4, 'k': 1, 'tau': 0.1, 'val_f1_without': 0.9736144983601044, 'val_f1': 0.9781016822462398}
+02:16:12 | INFO | [FL] fedavg | clients=1 sizes=[3257]
+02:16:13 | INFO | [round  1] loss=0.2912 | test: errors=137 acc=0.9525 far=0.1680 | val_f1=0.9421
+02:16:16 | INFO | [round  5] loss=0.1650 | test: errors=109 acc=0.9622 far=0.1631 | val_f1=0.9548
+02:16:21 | INFO | [round 10] loss=0.1032 | test: errors=81 acc=0.9719 far=0.0522 | val_f1=0.9570
+02:16:26 | INFO | [round 15] loss=0.0738 | test: errors=69 acc=0.9761 far=0.0914 | val_f1=0.9606
+02:16:32 | INFO | [round 20] loss=0.0493 | test: errors=77 acc=0.9733 far=0.0914 | val_f1=0.9651
+02:16:37 | INFO | [round 25] loss=0.0478 | test: errors=71 acc=0.9754 far=0.0832 | val_f1=0.9651
+02:16:37 | INFO | [FL] selected on validation: best round (11), head_blend=0.5 (val f1=0.96510)
+02:16:37 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9651018380526577, 'val_f1': 0.9651018380526577}
+02:16:37 | INFO | [FL] fedavg | clients=1 sizes=[3306]
+02:16:38 | INFO | [round  1] loss=0.2713 | test: errors=169 acc=0.9415 far=0.1028 | val_f1=0.8969
+02:16:42 | INFO | [round  5] loss=0.1439 | test: errors=82 acc=0.9716 far=0.1044 | val_f1=0.9374
+02:16:47 | INFO | [round 10] loss=0.1051 | test: errors=89 acc=0.9692 far=0.0685 | val_f1=0.9272
+02:16:52 | INFO | [round 15] loss=0.0717 | test: errors=80 acc=0.9723 far=0.0930 | val_f1=0.9394
+02:16:57 | INFO | [round 20] loss=0.0466 | test: errors=89 acc=0.9692 far=0.1077 | val_f1=0.9514
+02:17:02 | INFO | [round 25] loss=0.0435 | test: errors=83 acc=0.9713 far=0.0897 | val_f1=0.9394
+02:17:02 | INFO | [FL] selected on validation: best round (7), head_blend=0.25 (val f1=0.95142)
+02:17:02 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.951423492729551, 'val_f1': 0.951423492729551}
+DONE strict/local_only/31337 in 126 s
+02:17:04 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:17:04 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:17:04 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:17:04 | INFO | Task: binary | classes: 2
+02:17:04 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:17:04 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:17:04 | INFO |   client 0: 1062 flows, classes [787, 275]
+02:17:04 | INFO |   client 1: 2759 flows, classes [1331, 1428]
+02:17:04 | INFO |   client 2: 2937 flows, classes [45, 2892]
+02:17:04 | INFO |   client 3: 662 flows, classes [4, 658]
+02:17:04 | INFO |   client 4: 3016 flows, classes [86, 2930]
+02:17:05 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:17:05 | INFO | Feature matrix after encoding: 174 features
+02:17:05 | INFO | Train: 10436 | Validation: 1140 | Test: 2850 samples
+02:17:05 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2850}
+02:17:09 | INFO | [Fed. CVAE] 20 rounds, loss 99.104 -> 16.344
+02:17:09 | INFO | [Fed. balancing] class counts [2253, 8183] -> [8183, 8183]
+02:17:26 | INFO | [Fed. CNN-AE] 15 rounds, recon mse 0.12522 -> 0.00397
+02:17:26 | INFO | [Fed. PLE] 38 continuous columns -> 595 dims
+02:17:26 | INFO | [Fed. feature extraction] 174 -> 801 dims
+02:17:26 | INFO | [FL] fedavg | clients=5 sizes=[3133, 6262, 3056, 673, 3242]
+02:17:31 | INFO | [round  1] loss=0.2775 | test: errors=141 acc=0.9505 far=0.2055 | val_f1=0.9371
+02:17:49 | INFO | [round  5] loss=0.1257 | test: errors=72 acc=0.9747 far=0.0967 | val_f1=0.9609
+02:18:10 | INFO | [round 10] loss=0.1002 | test: errors=69 acc=0.9758 far=0.1002 | val_f1=0.9636
+02:18:32 | INFO | [round 15] loss=0.0794 | test: errors=71 acc=0.9751 far=0.1002 | val_f1=0.9654
+02:18:53 | INFO | [round 20] loss=0.0655 | test: errors=69 acc=0.9758 far=0.0846 | val_f1=0.9708
+02:19:15 | INFO | [round 25] loss=0.0758 | test: errors=68 acc=0.9761 far=0.0829 | val_f1=0.9717
+02:19:15 | INFO | [FL] selected on validation: best round (24), head_blend=0.0 (val f1=0.97174)
+02:19:15 | INFO | [FL] local kNN memory: {'lam': 0.3, 'k': 8, 'tau': 3.0, 'val_f1_without': 0.9717428386325703, 'val_f1': 0.9734637139296328}
+DONE strict/e2e_dirichlet_0.5/31337 in 133 s
+02:19:17 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:19:17 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:19:17 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:19:17 | INFO | Task: binary | classes: 2
+02:19:17 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:19:17 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:19:17 | INFO |   client 0: 2911 flows, classes [26, 2885]
+02:19:17 | INFO |   client 1: 2662 flows, classes [0, 2662]
+02:19:17 | INFO |   client 2: 1933 flows, classes [0, 1933]
+02:19:17 | INFO |   client 3: 1465 flows, classes [1216, 249]
+02:19:17 | INFO |   client 4: 1465 flows, classes [1011, 454]
+02:19:18 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:19:18 | INFO | Feature matrix after encoding: 181 features
+02:19:18 | INFO | Train: 10436 | Validation: 1146 | Test: 2854 samples
+02:19:18 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2854}
+02:19:23 | INFO | [Fed. CVAE] 20 rounds, loss 108.741 -> 20.457
+02:19:23 | INFO | [Fed. balancing] class counts [2253, 8183] -> [8183, 8183]
+02:19:41 | INFO | [Fed. CNN-AE] 15 rounds, recon mse 0.17716 -> 0.00469
+02:19:41 | INFO | [Fed. PLE] 38 continuous columns -> 622 dims
+02:19:41 | INFO | [Fed. feature extraction] 181 -> 835 dims
+02:19:42 | INFO | [FL] fedavg | clients=5 sizes=[2979, 2662, 1933, 4666, 4126]
+02:19:46 | INFO | [round  1] loss=0.1439 | test: errors=342 acc=0.8802 far=0.5577 | val_f1=0.8660
+02:20:03 | INFO | [round  5] loss=0.0896 | test: errors=239 acc=0.9163 far=0.3804 | val_f1=0.9048
+02:20:26 | INFO | [round 10] loss=0.0718 | test: errors=141 acc=0.9506 far=0.2031 | val_f1=0.9489
+02:20:48 | INFO | [round 15] loss=0.0578 | test: errors=122 acc=0.9573 far=0.1824 | val_f1=0.9483
+02:21:11 | INFO | [round 20] loss=0.0495 | test: errors=112 acc=0.9608 far=0.0895 | val_f1=0.9558
+02:21:35 | INFO | [round 25] loss=0.0504 | test: errors=99 acc=0.9653 far=0.0861 | val_f1=0.9573
+02:21:35 | INFO | [FL] selected on validation: SWA of last 5 rounds, head_blend=0.0 (val f1=0.95805)
+02:21:35 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.958049054988312, 'val_f1': 0.958049054988312}
+DONE strict/e2e_host/31337 in 140 s
+02:21:36 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_b70fa11adf7a.pkl
+02:21:36 | INFO | [FL] fedavg | clients=5 sizes=[2968, 2662, 1933, 4673, 4130]
+02:21:41 | INFO | [round  1] loss=0.1387 | test: errors=260 acc=0.9099 far=0.3589 | val_f1=0.8989
+02:21:59 | INFO | [round  5] loss=0.0817 | test: errors=139 acc=0.9519 far=0.1892 | val_f1=0.9479
+02:22:23 | INFO | [round 10] loss=0.0698 | test: errors=215 acc=0.9255 far=0.0734 | val_f1=0.9188
+02:22:47 | INFO | [round 15] loss=0.0634 | test: errors=126 acc=0.9564 far=0.1925 | val_f1=0.9509
+02:23:11 | INFO | [round 20] loss=0.0506 | test: errors=87 acc=0.9699 far=0.1044 | val_f1=0.9571
+02:23:35 | INFO | [round 25] loss=0.0521 | test: errors=116 acc=0.9598 far=0.0750 | val_f1=0.9543
+02:23:35 | INFO | [FL] selected on validation: best round (18), head_blend=0.0 (val f1=0.96052)
+02:23:36 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9605190925088131, 'val_f1': 0.9605190925088131}
+DONE strict/classifier_host/31337 in 120 s
+02:23:36 | INFO | Loaded prepared data from cache: results_r1/.cache/prepared_bal1_fe1_b70fa11adf7a.pkl
+02:23:36 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+02:23:41 | INFO | [round  1] loss=0.2933 | test: errors=107 acc=0.9629 far=0.1403 | val_f1=0.9523
+02:23:58 | INFO | [round  5] loss=0.1587 | test: errors=66 acc=0.9771 far=0.0816 | val_f1=0.9623
+02:24:21 | INFO | [round 10] loss=0.1197 | test: errors=62 acc=0.9785 far=0.0750 | val_f1=0.9649
+02:24:45 | INFO | [round 15] loss=0.0992 | test: errors=56 acc=0.9806 far=0.0555 | val_f1=0.9696
+02:25:08 | INFO | [round 20] loss=0.0830 | test: errors=55 acc=0.9809 far=0.0604 | val_f1=0.9704
+02:25:33 | INFO | [round 25] loss=0.0781 | test: errors=56 acc=0.9806 far=0.0636 | val_f1=0.9721
+02:25:33 | INFO | [FL] selected on validation: best round (22), head_blend=0.5 (val f1=0.97213)
+02:25:34 | INFO | [FL] local kNN memory: {'lam': 0.1, 'k': 4, 'tau': 3.0, 'val_f1_without': 0.9721250750786693, 'val_f1': 0.9721250750786693}
+DONE strict/gaussian_noise/31337 in 118 s
+02:25:35 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:25:35 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:25:36 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:25:36 | INFO | Task: binary | classes: 2
+02:25:36 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:25:36 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:25:36 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:25:36 | INFO | Feature matrix after encoding: 262 features
+02:25:36 | INFO | Train: 10436 | Validation: 1155 | Test: 2887 samples
+02:25:36 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2887}
+02:25:36 | INFO | [skip] balancing disabled
+02:25:38 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.042830 total=0.18684
+02:25:49 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.002862 total=0.04989
+02:25:56 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.002601 total=0.04676
+02:25:56 | INFO |   [PLE] 35 continuous columns -> 481 dims
+02:25:56 | INFO | [Feature extraction] 262 -> 775 dims (fused [x, PLE(x), CNN-AE z])
+02:25:56 | INFO | [FL] fedavg | clients=5 sizes=[2087, 2089, 2088, 2087, 2085]
+02:26:00 | INFO | [round  1] loss=0.5662 | test: errors=150 acc=0.9480 far=0.2055 | val_f1=0.9376
+02:26:12 | INFO | [round  5] loss=0.2751 | test: errors=91 acc=0.9685 far=0.1305 | val_f1=0.9576
+02:26:28 | INFO | [round 10] loss=0.2028 | test: errors=66 acc=0.9771 far=0.0669 | val_f1=0.9625
+02:26:44 | INFO | [round 15] loss=0.1684 | test: errors=66 acc=0.9771 far=0.0636 | val_f1=0.9668
+02:27:01 | INFO | [round 20] loss=0.1380 | test: errors=66 acc=0.9771 far=0.0718 | val_f1=0.9685
+02:27:18 | INFO | [round 25] loss=0.1316 | test: errors=64 acc=0.9778 far=0.0669 | val_f1=0.9676
+02:27:19 | INFO | [FL] selected on validation: best round (19), head_blend=0.5 (val f1=0.96849)
+02:27:19 | INFO | [FL] local kNN memory: {'lam': 0.0, 'k': 8, 'tau': 1.0, 'val_f1_without': 0.9684917686713825, 'val_f1': 0.9684917686713825}
+DONE strict/no_balancing/31337 in 105 s
+02:27:20 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:27:21 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:27:21 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:27:21 | INFO | Task: binary | classes: 2
+02:27:21 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:27:21 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:27:21 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:27:21 | INFO | Feature matrix after encoding: 262 features
+02:27:22 | INFO | Train: 10436 | Validation: 1155 | Test: 2887 samples
+02:27:22 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2887}
+02:27:22 | INFO | [VAE balancing] class counts before: [2253, 8183] -> target 8183 (sampling=posterior, T=0.2)
+02:27:22 | INFO |   [VAE] epoch 1/20 loss=66.9462
+02:27:25 | INFO |   [VAE] epoch 10/20 loss=14.2796
+02:27:31 | INFO |   [VAE] epoch 20/20 loss=13.6420
+02:27:31 | INFO |   generated 5930 synthetic samples for class 0
+02:27:31 | INFO | [VAE balancing] class counts after:  [8183, 8183]
+02:27:31 | INFO | [skip] CNN-AE feature extraction disabled
+02:27:31 | INFO | [FL] fedavg | clients=5 sizes=[3265, 3237, 3301, 3257, 3306]
+02:27:38 | INFO | [round  1] loss=0.5070 | test: errors=140 acc=0.9515 far=0.1843 | val_f1=0.9365
+02:27:57 | INFO | [round  5] loss=0.3426 | test: errors=119 acc=0.9588 far=0.1680 | val_f1=0.9482
+02:28:19 | INFO | [round 10] loss=0.2893 | test: errors=104 acc=0.9640 far=0.1387 | val_f1=0.9486
+02:28:41 | INFO | [round 15] loss=0.2494 | test: errors=102 acc=0.9647 far=0.1370 | val_f1=0.9522
+02:29:02 | INFO | [round 20] loss=0.2198 | test: errors=102 acc=0.9647 far=0.1370 | val_f1=0.9566
+02:29:22 | INFO | [round 25] loss=0.2055 | test: errors=101 acc=0.9650 far=0.1305 | val_f1=0.9557
+02:29:23 | INFO | [FL] selected on validation: best round (20), head_blend=0.0 (val f1=0.95657)
+02:29:23 | INFO | [FL] local kNN memory: {'lam': 0.5, 'k': 4, 'tau': 0.1, 'val_f1_without': 0.9565740666775523, 'val_f1': 0.9667943434638726}
+DONE strict/no_feature_extraction/31337 in 124 s
+02:29:25 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:29:25 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:29:25 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:29:25 | INFO | Task: binary | classes: 2
+02:29:25 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:29:25 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:29:26 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:29:26 | INFO | Feature matrix after encoding: 262 features
+02:29:26 | INFO | Train: 10436 | Validation: 1155 | Test: 2887 samples
+02:29:26 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2887}
+02:29:27 | INFO |   [CNN-AE] epoch 1/15 recon_mse=0.042830 total=0.18684
+02:29:38 | INFO |   [CNN-AE] epoch 10/15 recon_mse=0.002862 total=0.04989
+02:29:44 | INFO |   [CNN-AE] epoch 15/15 recon_mse=0.002601 total=0.04676
+02:29:44 | INFO |   [PLE] 35 continuous columns -> 481 dims
+02:29:44 | INFO | [Oversampling] class counts [2253, 8183] -> [8183, 8183]
+02:29:44 | INFO | [Feature extraction] 262 -> 775 dims (fused [x, PLE(x), CNN-AE z])
+02:29:44 | INFO | [FL] fedavg | clients=5 sizes=[3276, 3310, 3224, 3277, 3279]
+02:29:49 | INFO | [round  1] loss=0.4519 | test: errors=139 acc=0.9519 far=0.0930 | val_f1=0.9484
+02:30:08 | INFO | [round  5] loss=0.2150 | test: errors=85 acc=0.9706 far=0.0604 | val_f1=0.9552
+02:30:31 | INFO | [round 10] loss=0.1640 | test: errors=89 acc=0.9692 far=0.0555 | val_f1=0.9646
+02:30:53 | INFO | [round 15] loss=0.1205 | test: errors=64 acc=0.9778 far=0.0457 | val_f1=0.9689
+02:31:18 | INFO | [round 20] loss=0.0976 | test: errors=59 acc=0.9796 far=0.0538 | val_f1=0.9731
+02:31:42 | INFO | [round 25] loss=0.0913 | test: errors=65 acc=0.9775 far=0.0538 | val_f1=0.9714
+02:31:43 | INFO | [FL] selected on validation: best round (19), head_blend=0.25 (val f1=0.97480)
+02:31:43 | INFO | [FL] local kNN memory: {'lam': 0.1, 'k': 4, 'tau': 3.0, 'val_f1_without': 0.9747967458799263, 'val_f1': 0.9747967458799263}
+DONE strict/balance_oversample/31337 in 140 s
+QUEUE_END

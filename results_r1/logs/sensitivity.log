@@ -1,0 +1,253 @@
+02:40:34 | INFO | ============================================================
+PROTOCOL: none, seed 42
+============================================================
+02:40:36 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:40:36 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:40:36 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:40:36 | INFO | Task: binary | classes: 2
+02:40:37 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:40:41 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:40:41 | INFO | Feature matrix after encoding: 261 features
+02:40:42 | INFO | Train: 151950 | Validation: 16884 | Test: 42209 samples
+02:40:42 | INFO | Overlap report: raw={'train_test_rows': 24533, 'train_val_rows': 9776, 'val_test_rows': 21353} encoded(final)={'train_test_rows': 24649, 'train_val_rows': 9814, 'val_test_rows': 21376} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 39988, 'test_rows': 42209}
+02:40:49 | INFO |   none / seed 42 / Logistic Regression: accuracy=0.98432 far=0.02100 recall=0.98597 errors=662/42209
+02:41:04 | INFO |   none / seed 42 / Random Forest: accuracy=0.99841 far=0.00450 recall=0.99932 errors=67/42209
+02:41:30 | INFO |   none / seed 42 / HistGB: accuracy=0.99832 far=0.00450 recall=0.99919 errors=71/42209
+02:41:30 | INFO | ============================================================
+PROTOCOL: drop, seed 42
+============================================================
+02:41:31 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:41:31 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:41:31 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:41:31 | INFO | Task: binary | classes: 2
+02:41:31 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:41:31 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+02:41:32 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:41:32 | INFO | Feature matrix after encoding: 263 features
+02:41:32 | INFO | Train: 67478 | Validation: 7445 | Test: 18610 samples
+02:41:32 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16225, 'test_rows': 18610}
+02:41:34 | INFO |   drop / seed 42 / Logistic Regression: accuracy=0.97555 far=0.04907 recall=0.98403 errors=455/18610
+02:41:40 | INFO |   drop / seed 42 / Random Forest: accuracy=0.99683 far=0.00944 recall=0.99899 errors=59/18610
+02:41:52 | INFO |   drop / seed 42 / HistGB: accuracy=0.99672 far=0.00860 recall=0.99856 errors=61/18610
+02:41:52 | INFO | ============================================================
+PROTOCOL: group, seed 42
+============================================================
+02:41:52 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:41:53 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:41:53 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:41:53 | INFO | Task: binary | classes: 2
+02:41:53 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:42:22 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:42:22 | INFO | Feature matrix after encoding: 261 features
+02:42:23 | INFO | Train: 141883 | Validation: 23205 | Test: 45759 samples
+02:42:23 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 23734, 'test_rows': 45759}
+02:42:28 | INFO |   group / seed 42 / Logistic Regression: accuracy=0.95682 far=0.00204 recall=0.95188 errors=1976/45759
+02:42:38 | INFO |   group / seed 42 / Random Forest: accuracy=0.99003 far=0.06978 recall=0.99721 errors=456/45759
+02:43:04 | INFO |   group / seed 42 / HistGB: accuracy=0.99642 far=0.00020 recall=0.99601 errors=164/45759
+02:43:04 | INFO | ============================================================
+PROTOCOL: strict, seed 42
+============================================================
+02:43:04 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:43:05 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:43:05 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:43:05 | INFO | Task: binary | classes: 2
+02:43:05 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:43:05 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:43:05 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:43:05 | INFO | Feature matrix after encoding: 264 features
+02:43:05 | INFO | Train: 10436 | Validation: 1155 | Test: 2881 samples
+02:43:05 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2881}
+02:43:05 | INFO |   strict / seed 42 / Logistic Regression: accuracy=0.96286 far=0.14145 recall=0.99076 errors=107/2881
+02:43:07 | INFO |   strict / seed 42 / Random Forest: accuracy=0.98473 far=0.06086 recall=0.99692 errors=44/2881
+02:43:09 | INFO |   strict / seed 42 / HistGB: accuracy=0.98264 far=0.05592 recall=0.99296 errors=50/2881
+02:43:09 | INFO | ============================================================
+PROTOCOL: no_text, seed 42
+============================================================
+02:43:10 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:43:10 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port', 'dns_query', 'http_uri', 'http_user_agent', 'ssl_subject', 'ssl_issuer', 'weird_addl']
+02:43:10 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:43:10 | INFO | Task: binary | classes: 2
+02:43:10 | INFO | Feature vectors: 93468 unique / 211043 rows (55.71 % repeat an earlier record)
+02:43:10 | INFO | Removed 117588 duplicate rows; 13 vectors carried contradictory labels (7122 rows, 13 removed) -> 93455 records
+02:43:11 | INFO | Categorical columns (top-32 one-hot + freq): 18 | log1p numeric columns: 13
+02:43:11 | INFO | Feature matrix after encoding: 142 features
+02:43:11 | INFO | Train: 67287 | Validation: 7419 | Test: 18557 samples
+02:43:11 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 13893, 'largest_signature_rows': 9415, 'train_test_rows': 16336, 'test_rows': 18557}
+02:43:12 | INFO |   no_text / seed 42 / Logistic Regression: accuracy=0.97489 far=0.04847 recall=0.98287 errors=466/18557
+02:43:17 | INFO |   no_text / seed 42 / Random Forest: accuracy=0.99709 far=0.00847 recall=0.99899 errors=54/18557
+02:43:23 | INFO |   no_text / seed 42 / HistGB: accuracy=0.99693 far=0.00783 recall=0.99855 errors=57/18557
+02:43:23 | INFO | ============================================================
+PROTOCOL: none, seed 7
+============================================================
+02:43:24 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:43:24 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:43:24 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:43:24 | INFO | Task: binary | classes: 2
+02:43:24 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:43:27 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:43:27 | INFO | Feature matrix after encoding: 265 features
+02:43:27 | INFO | Train: 151950 | Validation: 16884 | Test: 42209 samples
+02:43:27 | INFO | Overlap report: raw={'train_test_rows': 24289, 'train_val_rows': 9886, 'val_test_rows': 21235} encoded(final)={'train_test_rows': 24401, 'train_val_rows': 9937, 'val_test_rows': 21260} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 39938, 'test_rows': 42209}
+02:43:36 | INFO |   none / seed 7 / Logistic Regression: accuracy=0.98493 far=0.02000 recall=0.98646 errors=636/42209
+02:43:52 | INFO |   none / seed 7 / Random Forest: accuracy=0.99815 far=0.00540 recall=0.99925 errors=78/42209
+02:44:17 | INFO |   none / seed 7 / HistGB: accuracy=0.99815 far=0.00510 recall=0.99916 errors=78/42209
+02:44:17 | INFO | ============================================================
+PROTOCOL: drop, seed 7
+============================================================
+02:44:18 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:44:18 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:44:18 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:44:18 | INFO | Task: binary | classes: 2
+02:44:19 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:44:19 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+02:44:20 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:44:20 | INFO | Feature matrix after encoding: 262 features
+02:44:20 | INFO | Train: 67478 | Validation: 7450 | Test: 18590 samples
+02:44:20 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16280, 'test_rows': 18590}
+02:44:21 | INFO |   drop / seed 7 / Logistic Regression: accuracy=0.97595 far=0.04634 recall=0.98365 errors=447/18590
+02:44:28 | INFO |   drop / seed 7 / Random Forest: accuracy=0.99710 far=0.00755 recall=0.99870 errors=54/18590
+02:44:39 | INFO |   drop / seed 7 / HistGB: accuracy=0.99710 far=0.00650 recall=0.99834 errors=54/18590
+02:44:39 | INFO | ============================================================
+PROTOCOL: group, seed 7
+============================================================
+02:44:40 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:44:40 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:44:40 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:44:40 | INFO | Task: binary | classes: 2
+02:44:40 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:45:10 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:45:10 | INFO | Feature matrix after encoding: 263 features
+02:45:11 | INFO | Train: 141880 | Validation: 23207 | Test: 45775 samples
+02:45:11 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 23498, 'test_rows': 45775}
+02:45:19 | INFO |   group / seed 7 / Logistic Regression: accuracy=0.95622 far=0.00265 recall=0.95129 errors=2004/45775
+02:45:29 | INFO |   group / seed 7 / Random Forest: accuracy=0.98962 far=0.06954 recall=0.99672 errors=475/45775
+02:45:56 | INFO |   group / seed 7 / HistGB: accuracy=0.99600 far=0.00102 recall=0.99564 errors=183/45775
+02:45:56 | INFO | ============================================================
+PROTOCOL: strict, seed 7
+============================================================
+02:45:57 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:45:57 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:45:57 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:45:57 | INFO | Task: binary | classes: 2
+02:45:58 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:45:58 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:45:58 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:45:58 | INFO | Feature matrix after encoding: 261 features
+02:45:58 | INFO | Train: 10436 | Validation: 1156 | Test: 2888 samples
+02:45:58 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2888}
+02:45:58 | INFO |   strict / seed 7 / Logistic Regression: accuracy=0.96157 far=0.13681 recall=0.98813 errors=111/2888
+02:45:59 | INFO |   strict / seed 7 / Random Forest: accuracy=0.98753 far=0.04397 recall=0.99604 errors=36/2888
+02:46:01 | INFO |   strict / seed 7 / HistGB: accuracy=0.98580 far=0.05212 recall=0.99604 errors=41/2888
+02:46:01 | INFO | ============================================================
+PROTOCOL: no_text, seed 7
+============================================================
+02:46:02 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:46:02 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port', 'dns_query', 'http_uri', 'http_user_agent', 'ssl_subject', 'ssl_issuer', 'weird_addl']
+02:46:02 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:46:02 | INFO | Task: binary | classes: 2
+02:46:03 | INFO | Feature vectors: 93468 unique / 211043 rows (55.71 % repeat an earlier record)
+02:46:03 | INFO | Removed 117588 duplicate rows; 13 vectors carried contradictory labels (7122 rows, 13 removed) -> 93455 records
+02:46:03 | INFO | Categorical columns (top-32 one-hot + freq): 18 | log1p numeric columns: 13
+02:46:03 | INFO | Feature matrix after encoding: 143 features
+02:46:04 | INFO | Train: 67287 | Validation: 7416 | Test: 18554 samples
+02:46:04 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 13893, 'largest_signature_rows': 9415, 'train_test_rows': 16383, 'test_rows': 18554}
+02:46:04 | INFO |   no_text / seed 7 / Logistic Regression: accuracy=0.97364 far=0.05234 recall=0.98251 errors=489/18554
+02:46:07 | INFO |   no_text / seed 7 / Random Forest: accuracy=0.99720 far=0.00742 recall=0.99877 errors=52/18554
+02:46:13 | INFO |   no_text / seed 7 / HistGB: accuracy=0.99677 far=0.00848 recall=0.99855 errors=60/18554
+02:46:13 | INFO | ============================================================
+PROTOCOL: none, seed 123
+============================================================
+02:46:14 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:46:14 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:46:14 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:46:14 | INFO | Task: binary | classes: 2
+02:46:14 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:46:17 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:46:17 | INFO | Feature matrix after encoding: 262 features
+02:46:17 | INFO | Train: 151950 | Validation: 16884 | Test: 42209 samples
+02:46:17 | INFO | Overlap report: raw={'train_test_rows': 24560, 'train_val_rows': 9821, 'val_test_rows': 21468} encoded(final)={'train_test_rows': 24675, 'train_val_rows': 9871, 'val_test_rows': 21503} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 40002, 'test_rows': 42209}
+02:46:24 | INFO |   none / seed 123 / Logistic Regression: accuracy=0.98545 far=0.01940 recall=0.98696 errors=614/42209
+02:46:31 | INFO |   none / seed 123 / Random Forest: accuracy=0.99863 far=0.00410 recall=0.99947 errors=58/42209
+02:46:57 | INFO |   none / seed 123 / HistGB: accuracy=0.99848 far=0.00390 recall=0.99922 errors=64/42209
+02:46:57 | INFO | ============================================================
+PROTOCOL: drop, seed 123
+============================================================
+02:46:58 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:46:58 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:46:58 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:46:58 | INFO | Task: binary | classes: 2
+02:46:58 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:46:58 | INFO | Removed 117323 duplicate rows; 6 vectors carried contradictory labels (6860 rows, 6 removed) -> 93720 records
+02:46:59 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:46:59 | INFO | Feature matrix after encoding: 264 features
+02:47:00 | INFO | Train: 67478 | Validation: 7448 | Test: 18587 samples
+02:47:00 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14519, 'largest_signature_rows': 9415, 'train_test_rows': 16281, 'test_rows': 18587}
+02:47:01 | INFO |   drop / seed 123 / Logistic Regression: accuracy=0.97547 far=0.05077 recall=0.98452 errors=456/18587
+02:47:05 | INFO |   drop / seed 123 / Random Forest: accuracy=0.99704 far=0.00902 recall=0.99913 errors=55/18587
+02:47:16 | INFO |   drop / seed 123 / HistGB: accuracy=0.99677 far=0.00902 recall=0.99877 errors=60/18587
+02:47:16 | INFO | ============================================================
+PROTOCOL: group, seed 123
+============================================================
+02:47:17 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:47:17 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:47:17 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:47:17 | INFO | Task: binary | classes: 2
+02:47:17 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:47:46 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:47:46 | INFO | Feature matrix after encoding: 268 features
+02:47:46 | INFO | Train: 148306 | Validation: 16789 | Test: 45753 samples
+02:47:46 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14524, 'largest_signature_rows': 19574, 'train_test_rows': 23985, 'test_rows': 45753}
+02:47:49 | INFO |   group / seed 123 / Logistic Regression: accuracy=0.99006 far=0.00205 recall=0.98911 errors=455/45753
+02:47:54 | INFO |   group / seed 123 / Random Forest: accuracy=0.99631 far=0.00020 recall=0.99589 errors=169/45753
+02:48:21 | INFO |   group / seed 123 / HistGB: accuracy=0.99709 far=0.00020 recall=0.99677 errors=133/45753
+02:48:21 | INFO | ============================================================
+PROTOCOL: strict, seed 123
+============================================================
+02:48:21 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:48:22 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port']
+02:48:22 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:48:22 | INFO | Task: binary | classes: 2
+02:48:22 | INFO | Feature vectors: 93726 unique / 211043 rows (55.59 % repeat an earlier record)
+02:48:22 | INFO | Removed 196547 duplicate rows; 28 vectors carried contradictory labels (10468 rows, 28 removed) -> 14496 records
+02:48:22 | INFO | Categorical columns (top-32 one-hot + freq): 24 | log1p numeric columns: 13
+02:48:22 | INFO | Feature matrix after encoding: 259 features
+02:48:22 | INFO | Train: 10436 | Validation: 1151 | Test: 2885 samples
+02:48:22 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 14496, 'largest_signature_rows': 1, 'train_test_rows': 0, 'test_rows': 2885}
+02:48:23 | INFO |   strict / seed 123 / Logistic Regression: accuracy=0.96118 far=0.14239 recall=0.98901 errors=112/2885
+02:48:23 | INFO |   strict / seed 123 / Random Forest: accuracy=0.98198 far=0.05728 recall=0.99252 errors=52/2885
+02:48:25 | INFO |   strict / seed 123 / HistGB: accuracy=0.98128 far=0.05728 recall=0.99164 errors=54/2885
+02:48:25 | INFO | ============================================================
+PROTOCOL: no_text, seed 123
+============================================================
+02:48:26 | INFO | Loaded dataset: 211043 rows x 44 columns
+02:48:26 | INFO | Dropped identifier columns: ['src_ip', 'dst_ip', 'src_port', 'dst_port', 'dns_query', 'http_uri', 'http_user_agent', 'ssl_subject', 'ssl_issuer', 'weird_addl']
+02:48:26 | INFO | Auxiliary training target 'type': 10 classes (not an input feature)
+02:48:26 | INFO | Task: binary | classes: 2
+02:48:27 | INFO | Feature vectors: 93468 unique / 211043 rows (55.71 % repeat an earlier record)
+02:48:27 | INFO | Removed 117588 duplicate rows; 13 vectors carried contradictory labels (7122 rows, 13 removed) -> 93455 records
+02:48:27 | INFO | Categorical columns (top-32 one-hot + freq): 18 | log1p numeric columns: 13
+02:48:27 | INFO | Feature matrix after encoding: 143 features
+02:48:28 | INFO | Train: 67287 | Validation: 7426 | Test: 18560 samples
+02:48:28 | INFO | Overlap report: raw={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} encoded(final)={'train_test_rows': 0, 'train_val_rows': 0, 'val_test_rows': 0} signature={'ignored_columns': ['duration'], 'unique_signatures': 13893, 'largest_signature_rows': 9415, 'train_test_rows': 16399, 'test_rows': 18560}
+02:48:28 | INFO |   no_text / seed 123 / Logistic Regression: accuracy=0.97328 far=0.05334 recall=0.98236 errors=496/18560
+02:48:31 | INFO |   no_text / seed 123 / Random Forest: accuracy=0.99736 far=0.00656 recall=0.99870 errors=49/18560
+02:48:37 | INFO |   no_text / seed 123 / HistGB: accuracy=0.99693 far=0.00677 recall=0.99819 errors=57/18560
+02:48:37 | INFO | 
+                                 test_rows            signature_overlap_test_rows              accuracy            macro_f1                 far           attack_recall          
+                                      mean        std                        mean         std      mean       std      mean       std      mean       std          mean       std
+protocol method                                                                                                                                                                  
+none     Logistic Regression  42209.000000   0.000000                39976.000000   33.645208  0.984901  0.000569  0.979287  0.000775  0.020133  0.000808      0.986463  0.000497
+         Random Forest        42209.000000   0.000000                39976.000000   33.645208  0.998397  0.000237  0.997781  0.000329  0.004667  0.000666      0.999348  0.000112
+         HistGB               42209.000000   0.000000                39976.000000   33.645208  0.998318  0.000166  0.997672  0.000230  0.004500  0.000600      0.999193  0.000031
+drop     Logistic Regression  18595.666667  12.503333                16262.000000   32.046841  0.975657  0.000261  0.968056  0.000383  0.048725  0.002232      0.984065  0.000434
+         Random Forest        18595.666667  12.503333                16262.000000   32.046841  0.996989  0.000140  0.996044  0.000187  0.008668  0.000992      0.998939  0.000221
+         HistGB               18595.666667  12.503333                16262.000000   32.046841  0.996863  0.000203  0.995882  0.000269  0.008039  0.001349      0.998554  0.000217
+group    Logistic Regression  45762.333333  11.372481                23739.000000  243.538498  0.967698  0.019365  0.926976  0.041526  0.002246  0.000351      0.964093  0.021668
+         Random Forest        45762.333333  11.372481                23739.000000  243.538498  0.991988  0.003745  0.978745  0.010164  0.046507  0.040099      0.996607  0.000668
+         HistGB               45762.333333  11.372481                23739.000000  243.538498  0.996504  0.000551  0.990983  0.001394  0.000476  0.000471      0.996142  0.000574
+strict   Logistic Regression   2884.666667   3.511885                    0.000000    0.000000  0.961868  0.000881  0.940682  0.001175  0.140215  0.002988      0.989298  0.001341
+         Random Forest         2884.666667   3.511885                    0.000000    0.000000  0.984746  0.002779  0.976845  0.004239  0.054037  0.008896      0.995162  0.002326
+         HistGB                2884.666667   3.511885                    0.000000    0.000000  0.983244  0.002319  0.974618  0.003504  0.055107  0.002677      0.993549  0.002257
+no_text  Logistic Regression  18557.000000   3.000000                16372.666667   32.746501  0.973936  0.000845  0.965652  0.001141  0.051384  0.002577      0.982580  0.000258
+         Random Forest        18557.000000   3.000000                16372.666667   32.746501  0.997216  0.000136  0.996326  0.000181  0.007482  0.000953      0.998819  0.000150
+         HistGB               18557.000000   3.000000                16372.666667   32.746501  0.996874  0.000094  0.995877  0.000127  0.007694  0.000859      0.998434  0.000208
